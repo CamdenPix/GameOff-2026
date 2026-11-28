@@ -40,7 +40,7 @@ func process_frame(delta: float) -> State:
 	var possible_state : State = additional_process_frame_logic(delta)
 	if possible_state:
 		return possible_state
-	movement_and_data.move(delta, animal)
+	#movement_and_data.move(delta, animal)
 
 	if(timerTimedout):
 		if parent.is_on_floor():
