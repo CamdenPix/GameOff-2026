@@ -22,9 +22,10 @@ func enter(oldState: State) -> void:
 		# Get angle from input
 		var theta = atan(raw_input.y/raw_input.x)
 		# Conform it to a circle. Dashing Diagonally shouldn't cover more distance?
-		var direction = 1 if raw_input.x >= 0 else -1
-		parent.velocity.x = cos(theta) * dash_speed * direction
-		parent.velocity.y = sin(theta) * dash_speed
+		var x_direction = 1 if raw_input.x >= 0 else -1
+		var y_direction = 1 if raw_input.y >= 0 else -1
+		parent.velocity.x = abs(cos(theta) * dash_speed) * x_direction
+		parent.velocity.y = abs(sin(theta) * dash_speed) * y_direction
 		
 	dashing_time.start()
 	dashing_time.one_shot = true
@@ -33,6 +34,7 @@ func enter(oldState: State) -> void:
 
 func exit(newState: State) -> void:
 	additional_exit_logic(newState)
+	parent.velocity.y *= .4
 	pass
 
 func process_input(event: InputEvent) -> State:

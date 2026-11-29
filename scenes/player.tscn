@@ -657,7 +657,7 @@ movement_and_data = NodePath("../../../MovementAndData")
 animation_name = "Dash"
 
 [node name="Timer" type="Timer" parent="ParentStateMachine/SugarGlider/Dashing" unique_id=2137584234]
-wait_time = 2.0
+wait_time = 0.3
 
 [node name="Jumping" type="Node" parent="ParentStateMachine/SugarGlider" unique_id=848822262 node_paths=PackedStringArray("falling_state", "dashing_state", "movement_and_data")]
 script = ExtResource("8_4vfid")
@@ -735,7 +735,7 @@ movement_and_data = NodePath("../../../MovementAndData")
 animation_name = "Dash"
 
 [node name="Timer" type="Timer" parent="ParentStateMachine/Penguin/Dashing" unique_id=295273134]
-wait_time = 0.5
+wait_time = 0.4
 one_shot = true
 
 [node name="Jumping" type="Node" parent="ParentStateMachine/Penguin" unique_id=1773578696 node_paths=PackedStringArray("falling_state", "dashing_state", "movement_and_data")]
