@@ -648,11 +648,12 @@ one_shot = true
 wait_time = 0.1
 one_shot = true
 
-[node name="Dashing" type="Node" parent="ParentStateMachine/SugarGlider" unique_id=774059487 node_paths=PackedStringArray("dashing_time", "walkingState", "falling_state", "movement_and_data")]
+[node name="Dashing" type="Node" parent="ParentStateMachine/SugarGlider" unique_id=774059487 node_paths=PackedStringArray("dashing_time", "walkingState", "falling_state", "jumping_state", "movement_and_data")]
 script = ExtResource("7_cbf1i")
 dashing_time = NodePath("Timer")
 walkingState = NodePath("../Walking")
 falling_state = NodePath("../Falling")
+jumping_state = NodePath("../Jumping")
 movement_and_data = NodePath("../../../MovementAndData")
 animation_name = "Dash"
 
@@ -726,11 +727,12 @@ one_shot = true
 wait_time = 0.1
 one_shot = true
 
-[node name="Dashing" type="Node" parent="ParentStateMachine/Penguin" unique_id=1651113116 node_paths=PackedStringArray("dashing_time", "walkingState", "falling_state", "movement_and_data")]
+[node name="Dashing" type="Node" parent="ParentStateMachine/Penguin" unique_id=1651113116 node_paths=PackedStringArray("dashing_time", "walkingState", "falling_state", "jumping_state", "movement_and_data")]
 script = ExtResource("24_4tsya")
 dashing_time = NodePath("Timer")
 walkingState = NodePath("../Walking")
 falling_state = NodePath("../Falling")
+jumping_state = NodePath("../Jumping")
 movement_and_data = NodePath("../../../MovementAndData")
 animation_name = "Dash"
 

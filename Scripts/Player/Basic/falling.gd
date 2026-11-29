@@ -39,14 +39,11 @@ func process_physics(delta: float) -> State:
 		Input.get_action_strength("move_right") - Input.get_action_strength("move_left"),
 		Input.get_action_strength("move_down") - Input.get_action_strength("move_up")).limit_length(1.0) 
 	
-	#parent.velocity.x += raw_input.x*animal.AirSpeed*delta
-	#if raw_input.x > 0 && parent.velocity.x >= animal.MaxAirSpeed:
-		#parent.velocity.x = max(animal.MaxAirSpeed, parent.velocity.x)
-		#parent.velocity.x -= raw_input.x*animal.AirSpeed*delta
-	#elif raw_input.x < 0 && parent.velocity.x <= (-animal.MaxAirSpeed):
-		#parent.velocity.x = min(-animal.MaxAirSpeed, parent.velocity.x)
-		#parent.velocity.x -= raw_input.x*animal.AirSpeed*delta
-	movement_and_data.move(delta, animal)
+	if abs(parent.velocity.x) <= animal.Ground_Max_Speed:
+		movement_and_data.move(delta, animal)
+	else:
+		var dir = 1 if parent.velocity.x > 0 else -1
+		parent.velocity.x -= 20.0 * delta * dir
 		
 	parent.velocity.y += animal.Fall_Gravity * delta
 	if parent.is_on_floor():

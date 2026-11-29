@@ -20,6 +20,7 @@ var idle_started: bool = false
 func enter(oldState: State) -> void:
 	idle_started = false
 	potiental_idle_state = null
+	Globals.dash = 0
 	additional_enter_logic(oldState)
 	speed_up_elapsed_time = get_progress()
 	pass

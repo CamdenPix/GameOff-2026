@@ -4,6 +4,7 @@ class_name DashingState extends State
 @export var dashing_time: Timer
 @export var walkingState: WalkingState
 @export var falling_state: FallingState
+@export var jumping_state: JumpingState
 @export var dash_speed: float = 350.0
 @export var movement_and_data: MovementAndData
 var direction: String
@@ -41,6 +42,8 @@ func process_input(event: InputEvent) -> State:
 	var possible_state : State = additional_process_input_logic(event)
 	if possible_state:
 		return possible_state
+	if Input.is_action_just_pressed("jump"):
+		return jumping_state
 	return null
 
 func process_frame(delta: float) -> State:
