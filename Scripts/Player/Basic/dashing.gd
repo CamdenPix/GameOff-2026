@@ -50,30 +50,21 @@ func process_frame(delta: float) -> State:
 	var possible_state : State = additional_process_frame_logic(delta)
 	if possible_state:
 		return possible_state
-	#movement_and_data.move(delta, animal)
-
 	if(timerTimedout):
 		if parent.is_on_floor():
 			return walkingState
 		else:
 			return falling_state
-	
 	return null
-
-
 
 func _on_timer_timeout() -> void:
 	timerTimedout = true
 	pass
 
-	
-
 func process_physics(delta: float) -> State:
 	var possible_state : State = additional_process_physics_logic(delta)
 	if possible_state:
 		return possible_state
-	
-	
 	return null
 
 @abstract func additional_exit_logic(newState: State) -> void

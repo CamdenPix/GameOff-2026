@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://bplsi4p0rjknw" path="res://Scripts/Player/SugarGlider/land.gd" id="11_gvmy4"]
 [ext_resource type="Script" uid="uid://qnmwbc3twpqd" path="res://Scripts/Player/Deactive/deactive_state_machine.gd" id="12_f1ej7"]
 [ext_resource type="Script" uid="uid://ek1v2tl8c2h8" path="res://Scripts/Player/Deactive/deactive.gd" id="13_oprun"]
+[ext_resource type="Script" uid="uid://kftxpb6y5e64" path="res://Scripts/Player/Penguin/sliding.gd" id="14_46bxm"]
 [ext_resource type="Script" uid="uid://bxh0gc13ppu0l" path="res://Scripts/Player/animal_changer.gd" id="22_a38lo"]
 [ext_resource type="Script" uid="uid://cpdmx1rkve6kg" path="res://Scripts/Player/Penguin/penguin_state_machine.gd" id="22_dqoq3"]
 [ext_resource type="Script" uid="uid://dfsx7hyey2hry" path="res://Scripts/Player/Penguin/walk.gd" id="23_y8tjj"]
@@ -707,6 +708,12 @@ Jump_Height = 60.0
 Ground_Acceleration_Time = 0.3
 Ground_Max_Speed = 250.0
 
+[node name="Sliding" type="Node" parent="ParentStateMachine/Penguin" unique_id=1748436759 node_paths=PackedStringArray("walking_state", "jumping_state")]
+script = ExtResource("14_46bxm")
+walking_state = NodePath("../Walking")
+jumping_state = NodePath("../Jumping")
+animation_name = "Dash"
+
 [node name="Walking" type="Node" parent="ParentStateMachine/Penguin" unique_id=1790666276 node_paths=PackedStringArray("dashing_state", "jumping_state", "falling_state", "idle_state", "idle_timer", "coyote_timer", "sprite", "movement_and_data")]
 script = ExtResource("23_y8tjj")
 dashing_state = NodePath("../Dashing")
@@ -727,8 +734,9 @@ one_shot = true
 wait_time = 0.1
 one_shot = true
 
-[node name="Dashing" type="Node" parent="ParentStateMachine/Penguin" unique_id=1651113116 node_paths=PackedStringArray("dashing_time", "walkingState", "falling_state", "jumping_state", "movement_and_data")]
+[node name="Dashing" type="Node" parent="ParentStateMachine/Penguin" unique_id=1651113116 node_paths=PackedStringArray("sliding_state", "dashing_time", "walkingState", "falling_state", "jumping_state", "movement_and_data")]
 script = ExtResource("24_4tsya")
+sliding_state = NodePath("../Sliding")
 dashing_time = NodePath("Timer")
 walkingState = NodePath("../Walking")
 falling_state = NodePath("../Falling")
