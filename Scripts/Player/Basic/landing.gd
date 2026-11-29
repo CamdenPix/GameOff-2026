@@ -9,6 +9,7 @@ var return_idle_state: State
 func enter(oldState: State) -> void:
 	#parent.animations.play(animation_name)
 	additional_enter_logic(oldState)
+	Globals.dash = 0
 	idle_timer.start()
 	pass
 

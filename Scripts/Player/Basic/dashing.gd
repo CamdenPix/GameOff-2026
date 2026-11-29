@@ -11,6 +11,7 @@ var timerTimedout: bool
 
 func enter(oldState: State) -> void:
 	additional_enter_logic(oldState)
+	Globals.dash = 1
 	var raw_input = Vector2(
 		Input.get_action_strength("move_right") - Input.get_action_strength("move_left"),
 		Input.get_action_strength("move_down") - Input.get_action_strength("move_up")).limit_length(1.0)

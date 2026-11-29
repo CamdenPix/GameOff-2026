@@ -16,7 +16,7 @@ func exit(newState: State) -> void:
 	pass
 
 func process_input(event: InputEvent) -> State:
-	if Input.is_action_just_pressed("dash"):
+	if Input.is_action_just_pressed("dash") && Globals.dash <= 0:
 		return dashing_state
 	var possible_state : State = additional_process_input_logic(event)
 	if possible_state:
