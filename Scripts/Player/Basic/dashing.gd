@@ -14,13 +14,17 @@ func enter(oldState: State) -> void:
 	var raw_input = Vector2(
 		Input.get_action_strength("move_right") - Input.get_action_strength("move_left"),
 		Input.get_action_strength("move_down") - Input.get_action_strength("move_up")).limit_length(1.0)
-	var direction = 0
 	if raw_input.length() == 0:
-		direction = 1
+		parent.velocity.x = dash_speed
+		parent.velocity.y = 0
 	else:
-		direction = 1 if raw_input.x > 0 else -1
-	parent.velocity.x = dash_speed * direction
-	parent.velocity.y = 0
+		# Get angle from input
+		var theta = atan(raw_input.y/raw_input.x)
+		# Conform it to a circle. Dashing Diagonally shouldn't cover more distance?
+		var direction = 1 if raw_input.x >= 0 else -1
+		parent.velocity.x = cos(theta) * dash_speed * direction
+		parent.velocity.y = sin(theta) * dash_speed
+		
 	dashing_time.start()
 	dashing_time.one_shot = true
 	timerTimedout = false

@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://dxeweak6lj7vg" path="res://Scripts/Player/SugarGlider/sugar_glider.gd" id="5_au8ao"]
 [ext_resource type="Shape2D" uid="uid://d0ywivw5wxq3" path="res://Scripts/Player/SugarGlider/SugarGliderShape.tres" id="6_gvmy4"]
 [ext_resource type="Script" uid="uid://7sorjn0owd70" path="res://Scripts/Player/SugarGlider/walk.gd" id="6_w5j5w"]
-[ext_resource type="Script" uid="uid://0oiier3e8h7" path="res://Scripts/Player/SugarGlider/dsah.gd" id="7_cbf1i"]
+[ext_resource type="Script" uid="uid://0oiier3e8h7" path="res://Scripts/Player/SugarGlider/dash.gd" id="7_cbf1i"]
 [ext_resource type="Script" uid="uid://c27hq6moxwh2a" path="res://Scripts/Player/SugarGlider/jump.gd" id="8_4vfid"]
 [ext_resource type="Script" uid="uid://cs6frb5swdigj" path="res://Scripts/Player/SugarGlider/fall.gd" id="9_ljgr3"]
 [ext_resource type="Script" uid="uid://r13qqxqjydye" path="res://Scripts/Player/SugarGlider/idle.gd" id="10_fr8ja"]
