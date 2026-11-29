@@ -4,6 +4,7 @@ class_name LandingState extends State
 @export var idle_timer: Timer
 @export var idle_state: IdleState
 @export var walking_state: WalkingState
+@export var jumping_state: JumpingState
 var return_idle_state: State
 
 func enter(oldState: State) -> void:
@@ -23,6 +24,8 @@ func process_input(event: InputEvent) -> State:
 	var possible_state : State = additional_process_input_logic(event)
 	if possible_state:
 		return possible_state
+	if Input.is_action_just_pressed("jump"):
+		return jumping_state
 	return null
 
 func process_frame(delta: float) -> State:

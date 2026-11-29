@@ -19,8 +19,6 @@ func process_input(event: InputEvent) -> State:
 	var possible_state : State = additional_process_input_logic(event)
 	if possible_state:
 		return possible_state
-	return null
-	
 	if Input.is_action_just_pressed("jump"):
 		return jumping_state
 	return null

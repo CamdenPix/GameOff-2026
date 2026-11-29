@@ -46,10 +46,11 @@ func process_physics(delta: float) -> State:
 		parent.velocity.x = min(-animal.MaxAirSpeed, parent.velocity.x)
 		parent.velocity.x -= raw_input.x*animal.AirSpeed*delta
 	
-	if parent.velocity.y + animal.Jump_Gravity * delta < 0:
+	if parent.velocity.y + animal.Jump_Gravity * delta < 0 && Input.is_action_pressed("jump"):
 		parent.velocity.y += animal.Jump_Gravity * delta
 		#print(Jump_Gravity, parent.velocity)
 	else:
+		parent.velocity.y *= .4
 		return falling_state
 	
 	return possible_state

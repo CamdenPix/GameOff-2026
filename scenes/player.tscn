@@ -679,11 +679,12 @@ walking_state = NodePath("../Walking")
 jumping_state = NodePath("../Jumping")
 animation_name = "Idle"
 
-[node name="Landing" type="Node" parent="ParentStateMachine/SugarGlider" unique_id=1490033888 node_paths=PackedStringArray("idle_timer", "idle_state", "walking_state")]
+[node name="Landing" type="Node" parent="ParentStateMachine/SugarGlider" unique_id=1490033888 node_paths=PackedStringArray("idle_timer", "idle_state", "walking_state", "jumping_state")]
 script = ExtResource("11_gvmy4")
 idle_timer = NodePath("Timer")
 idle_state = NodePath("../Idle")
 walking_state = NodePath("../Walking")
+jumping_state = NodePath("../Jumping")
 animation_name = "Land"
 
 [node name="Timer" type="Timer" parent="ParentStateMachine/SugarGlider/Landing" unique_id=639162443]
@@ -759,11 +760,12 @@ walking_state = NodePath("../Walking")
 jumping_state = NodePath("../Jumping")
 animation_name = "Idle"
 
-[node name="Landing" type="Node" parent="ParentStateMachine/Penguin" unique_id=1418232212 node_paths=PackedStringArray("idle_timer", "idle_state", "walking_state")]
+[node name="Landing" type="Node" parent="ParentStateMachine/Penguin" unique_id=1418232212 node_paths=PackedStringArray("idle_timer", "idle_state", "walking_state", "jumping_state")]
 script = ExtResource("28_68qdx")
 idle_timer = NodePath("Timer")
 idle_state = NodePath("../Idle")
 walking_state = NodePath("../Walking")
+jumping_state = NodePath("../Jumping")
 animation_name = "Land"
 
 [node name="Timer" type="Timer" parent="ParentStateMachine/Penguin/Landing" unique_id=1918899092]
