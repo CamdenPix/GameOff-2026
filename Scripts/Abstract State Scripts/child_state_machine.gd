@@ -36,6 +36,7 @@ var localOldStateMachine: ChildStateMachine
 @export var Jump_Height: float = 2.0
 @export var Jump_Distance: float = 4.0
 @export var Jump_Release_Shorthop:float = .6
+@export var Air_Friction:float = 20.0
 
 @export var Ground_Acceleration_Time: float = 3.0
 # How many times faster decceleration is

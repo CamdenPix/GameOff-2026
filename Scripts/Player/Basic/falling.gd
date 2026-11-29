@@ -43,7 +43,8 @@ func process_physics(delta: float) -> State:
 		movement_and_data.move(delta, animal)
 	else:
 		var dir = 1 if parent.velocity.x > 0 else -1
-		parent.velocity.x -= 20.0 * delta * dir
+		var slowdown_coefficent = 1 if abs(dir+raw_input.x) > 1 else 7*(1+abs(raw_input.x))
+		parent.velocity.x -= (animal.Air_Friction * slowdown_coefficent) * delta * dir
 		
 	parent.velocity.y += animal.Fall_Gravity * delta
 	if parent.is_on_floor():
