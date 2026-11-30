@@ -16,6 +16,7 @@ signal animal_request(current_animal, new_animal)
 
 @export var deactive_state: ChildStateMachine
 @export var base_state: ChildStateMachine
+@export var sugar_glider: SugarGlider
 
 func init(parent: Player) -> void:
 	for child_state in get_children():
@@ -37,6 +38,7 @@ func change_state_machine(new_state_machine: ChildStateMachine) -> void:
 			current_state_machine.change_state(current_state_machine.falling_state)
 			#current_state_machine.current_state = current_state_machine.falling_state
 		if old_state_machine.current_state is FallingState:
+			
 			current_state_machine.change_state(current_state_machine.falling_state)
 			#current_state_machine.current_state = current_state_machine.falling_state
 		if old_state_machine.current_state is WalkingState:

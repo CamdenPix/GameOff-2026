@@ -1,5 +1,6 @@
 class_name MoleDashingState extends DashingState
 
+@export var dirt_area_2d: MoleDirt
 func additional_exit_logic(newState: State) -> void:
 	return
 func additional_enter_logic(oldState: State) -> void:
@@ -16,6 +17,10 @@ func additional_enter_logic(oldState: State) -> void:
 	#parent.velocity.y = abs(sin(theta) * dash_speed) * y_direction
 	
 func additional_process_physics_logic(delta:float) -> State:
+	
+	for dirt in dirt_area_2d.dirt_list:
+		
+		dirt.queue_free()
 	return
 func additional_process_frame_logic(delta:float) -> State:
 	return

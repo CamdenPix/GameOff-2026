@@ -4,6 +4,8 @@ class_name Player extends CharacterBody2D
 @onready var camera_state_machine: CameraStateMachine = $Director/StateMachine
 @onready var target_position_state: TargetPositionState = $Director/StateMachine/TargetPosition
 @onready var sprite: AnimatedSprite2D = $Animation/AnimatedSprite2D
+@onready var mole: Mole = $ParentStateMachine/Mole
+@onready var mole_dashing_state: MoleDashingState = $ParentStateMachine/Mole/Dashing
 
 
 func _ready() -> void:
@@ -24,7 +26,11 @@ func _input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	parent_state_machine.process_frame(delta)
-	
+func check_dirt() -> bool:
+	if parent_state_machine.current_state_machine == mole and mole.current_state == mole_dashing_state:
+		return true
+	return false
+
 func target_camera_position(target_position:Vector2):
 	target_position_state.target_position = target_position
 	camera_state_machine.change_state(target_position_state)
