@@ -5,14 +5,19 @@ class_name FallingState extends State
 @export var landing_state: LandingState
 @export var dashing_state: DashingState
 @export var movement_and_data: MovementAndData
+var released: bool = false
 func enter(oldState: State) -> void:
 	additional_enter_logic(oldState)
+	if oldState is JumpingState:
+		released = oldState.released
+	
 	#parent.animations.play(animation_name)
 	
 	pass
 
 func exit(newState: State) -> void:
 	additional_exit_logic(newState)
+	released = false
 	pass
 
 func process_input(event: InputEvent) -> State:

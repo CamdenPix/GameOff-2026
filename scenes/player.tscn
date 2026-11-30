@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://qnmwbc3twpqd" path="res://Scripts/Player/Deactive/deactive_state_machine.gd" id="12_f1ej7"]
 [ext_resource type="Script" uid="uid://ek1v2tl8c2h8" path="res://Scripts/Player/Deactive/deactive.gd" id="13_oprun"]
 [ext_resource type="Script" uid="uid://kftxpb6y5e64" path="res://Scripts/Player/Penguin/sliding.gd" id="14_46bxm"]
+[ext_resource type="Script" uid="uid://ckclt5pagtcw4" path="res://Scripts/Player/SugarGlider/gliding.gd" id="21_u71l1"]
 [ext_resource type="Script" uid="uid://bxh0gc13ppu0l" path="res://Scripts/Player/animal_changer.gd" id="22_a38lo"]
 [ext_resource type="Script" uid="uid://cpdmx1rkve6kg" path="res://Scripts/Player/Penguin/penguin_state_machine.gd" id="22_dqoq3"]
 [ext_resource type="Script" uid="uid://dfsx7hyey2hry" path="res://Scripts/Player/Penguin/walk.gd" id="23_y8tjj"]
@@ -1650,7 +1651,8 @@ walking_state = NodePath("Walking")
 dashing_state = NodePath("Dashing")
 deactive_state = NodePath("Idle")
 base_state = NodePath("Jumping")
-Jump_Height = 60.0
+Jump_Fall_Time = 0.25
+Jump_Height = 30.0
 Ground_Acceleration_Time = 0.3
 Ground_Max_Speed = 175.0
 
@@ -1688,12 +1690,17 @@ custom_animation_logic = true
 wait_time = 0.5
 one_shot = true
 
-[node name="Jumping" type="Node" parent="ParentStateMachine/Mole" unique_id=1255791221 node_paths=PackedStringArray("falling_state", "dashing_state", "movement_and_data")]
+[node name="Jumping" type="Node" parent="ParentStateMachine/Mole" unique_id=1255791221 node_paths=PackedStringArray("falling_state", "dashing_state", "movement_and_data", "hang_timer")]
 script = ExtResource("7_xam8b")
 falling_state = NodePath("../Falling")
 dashing_state = NodePath("../Dashing")
 movement_and_data = NodePath("../../../MovementAndData")
+hang_timer = NodePath("Timer")
 animation_name = "Jump"
+
+[node name="Timer" type="Timer" parent="ParentStateMachine/Mole/Jumping" unique_id=756147162]
+wait_time = 0.1
+one_shot = true
 
 [node name="Falling" type="Node" parent="ParentStateMachine/Mole" unique_id=2036034828 node_paths=PackedStringArray("landing_state", "dashing_state", "movement_and_data")]
 script = ExtResource("8_xy0l7")
@@ -1734,7 +1741,6 @@ walking_state = NodePath("Walking")
 dashing_state = NodePath("Dashing")
 deactive_state = NodePath("Idle")
 base_state = NodePath("Idle")
-Jump_Fall_Time = 3.0
 Jump_Height = 100.0
 Ground_Acceleration_Time = 0.25
 
@@ -1773,19 +1779,28 @@ custom_animation_logic = true
 wait_time = 0.3
 one_shot = true
 
-[node name="Jumping" type="Node" parent="ParentStateMachine/SugarGlider" unique_id=848822262 node_paths=PackedStringArray("falling_state", "dashing_state", "movement_and_data")]
+[node name="Jumping" type="Node" parent="ParentStateMachine/SugarGlider" unique_id=848822262 node_paths=PackedStringArray("normal_falling_state", "falling_state", "dashing_state", "movement_and_data", "hang_timer")]
 script = ExtResource("8_4vfid")
-falling_state = NodePath("../Falling")
+normal_falling_state = NodePath("../Falling")
+falling_state = NodePath("../Gliding")
 dashing_state = NodePath("../Dashing")
 movement_and_data = NodePath("../../../MovementAndData")
+hang_timer = NodePath("Timer")
 animation_name = "Jump"
 
-[node name="Falling" type="Node" parent="ParentStateMachine/SugarGlider" unique_id=640888123 node_paths=PackedStringArray("landing_state", "dashing_state", "movement_and_data")]
+[node name="Timer" type="Timer" parent="ParentStateMachine/SugarGlider/Jumping" unique_id=364950046]
+wait_time = 0.2
+one_shot = true
+
+[node name="Falling" type="Node" parent="ParentStateMachine/SugarGlider" unique_id=640888123 node_paths=PackedStringArray("animation", "gliding_state", "landing_state", "dashing_state", "movement_and_data")]
 script = ExtResource("9_ljgr3")
+animation = NodePath("../../../Animation")
+gliding_state = NodePath("../Gliding")
 landing_state = NodePath("../Landing")
 dashing_state = NodePath("../Dashing")
 movement_and_data = NodePath("../../../MovementAndData")
 animation_name = "JumpToFreeFall"
+custom_animation_logic = true
 
 [node name="Idle" type="Node" parent="ParentStateMachine/SugarGlider" unique_id=2046551464 node_paths=PackedStringArray("walking_state", "jumping_state", "dashing_state")]
 script = ExtResource("10_fr8ja")
@@ -1804,6 +1819,14 @@ animation_name = "Land"
 
 [node name="Timer" type="Timer" parent="ParentStateMachine/SugarGlider/Landing" unique_id=639162443]
 one_shot = true
+
+[node name="Gliding" type="Node" parent="ParentStateMachine/SugarGlider" unique_id=571622444 node_paths=PackedStringArray("falling_state", "landing_state", "dashing_state", "movement_and_data")]
+script = ExtResource("21_u71l1")
+falling_state = NodePath("../Falling")
+landing_state = NodePath("../Landing")
+dashing_state = NodePath("../../Mole/Dashing")
+movement_and_data = NodePath("../../../MovementAndData")
+animation_name = "JumpToFreeFall"
 
 [node name="Penguin" type="Node" parent="ParentStateMachine" unique_id=607612719 node_paths=PackedStringArray("sugar_glider", "mole", "animation", "animation_requester", "debug_state_label", "starting_state", "falling_state", "walking_state", "dashing_state", "deactive_state", "base_state")]
 script = ExtResource("22_dqoq3")
@@ -1865,12 +1888,17 @@ animation_name = "Dash"
 wait_time = 0.4
 one_shot = true
 
-[node name="Jumping" type="Node" parent="ParentStateMachine/Penguin" unique_id=1773578696 node_paths=PackedStringArray("falling_state", "dashing_state", "movement_and_data")]
+[node name="Jumping" type="Node" parent="ParentStateMachine/Penguin" unique_id=1773578696 node_paths=PackedStringArray("falling_state", "dashing_state", "movement_and_data", "hang_timer")]
 script = ExtResource("25_68qdx")
 falling_state = NodePath("../Falling")
 dashing_state = NodePath("../Dashing")
 movement_and_data = NodePath("../../../MovementAndData")
+hang_timer = NodePath("Timer")
 animation_name = "Jump"
+
+[node name="Timer" type="Timer" parent="ParentStateMachine/Penguin/Jumping" unique_id=1404909134]
+wait_time = 0.2
+one_shot = true
 
 [node name="Falling" type="Node" parent="ParentStateMachine/Penguin" unique_id=330217940 node_paths=PackedStringArray("landing_state", "dashing_state", "movement_and_data")]
 script = ExtResource("26_ccnn6")
@@ -2016,13 +2044,16 @@ parent = NodePath("..")
 [connection signal="timeout" from="ParentStateMachine/Mole/Walking/CoyoteTimer" to="ParentStateMachine/Mole/Walking" method="_on_timer_timeout"]
 [connection signal="timeout" from="ParentStateMachine/Mole/Walking/IdleTimer" to="ParentStateMachine/Mole/Walking" method="_idle_timer_timeout"]
 [connection signal="timeout" from="ParentStateMachine/Mole/Dashing/Timer" to="ParentStateMachine/Mole/Dashing" method="_on_timer_timeout"]
+[connection signal="timeout" from="ParentStateMachine/Mole/Jumping/Timer" to="ParentStateMachine/Mole/Jumping" method="hang_timer_timeout"]
 [connection signal="timeout" from="ParentStateMachine/Mole/Landing/Timer" to="ParentStateMachine/Mole/Landing" method="_on_timer_timeout"]
 [connection signal="timeout" from="ParentStateMachine/SugarGlider/Walking/CoyoteTimer" to="ParentStateMachine/SugarGlider/Walking" method="_on_timer_timeout"]
 [connection signal="timeout" from="ParentStateMachine/SugarGlider/Walking/IdleTimer" to="ParentStateMachine/SugarGlider/Walking" method="_idle_timer_timeout"]
 [connection signal="timeout" from="ParentStateMachine/SugarGlider/Dashing/Timer" to="ParentStateMachine/SugarGlider/Dashing" method="_on_timer_timeout"]
+[connection signal="timeout" from="ParentStateMachine/SugarGlider/Jumping/Timer" to="ParentStateMachine/SugarGlider/Jumping" method="hang_timer_timeout"]
 [connection signal="timeout" from="ParentStateMachine/Penguin/Walking/CoyoteTimer" to="ParentStateMachine/Penguin/Walking" method="_on_timer_timeout"]
 [connection signal="timeout" from="ParentStateMachine/Penguin/Walking/IdleTimer" to="ParentStateMachine/Penguin/Walking" method="_idle_timer_timeout"]
 [connection signal="timeout" from="ParentStateMachine/Penguin/Dashing/Timer" to="ParentStateMachine/Penguin/Dashing" method="_on_timer_timeout"]
+[connection signal="timeout" from="ParentStateMachine/Penguin/Jumping/Timer" to="ParentStateMachine/Penguin/Jumping" method="hang_timer_timeout"]
 [connection signal="timeout" from="ParentStateMachine/Penguin/Landing/Timer" to="ParentStateMachine/Penguin/Landing" method="_on_timer_timeout"]
 [connection signal="change_shape" from="AnimalChanger" to="Player_Hurtbox" method="swap_form"]
 [connection signal="animation_finished" from="Animation/AnimatedSprite2D" to="Animation" method="_on_animated_sprite_2d_animation_finished"]
