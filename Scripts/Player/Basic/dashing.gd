@@ -7,6 +7,7 @@ class_name DashingState extends State
 @export var jumping_state: JumpingState
 @export var dash_speed: float = 350.0
 @export var movement_and_data: MovementAndData
+@export var animation: AnimationRequester
 var direction: String
 var timerTimedout: bool
 
@@ -31,6 +32,38 @@ func enter(oldState: State) -> void:
 	dashing_time.start()
 	dashing_time.one_shot = true
 	timerTimedout = false
+	
+	
+	var theta = atan(raw_input.y/raw_input.x)
+		# Conform it to a circle. Dashing Diagonally shouldn't cover more distance?
+	var x_direction = 1 if raw_input.x >= 0 else -1
+	var y_direction = 1 if raw_input.y >= 0 else -1
+	if is_nan(abs(cos(theta)) * x_direction) == false:
+		if raw_input.y == 1:
+			animation.request_animation('Dash-down', self, animal)
+			return
+		if raw_input.y == -1:
+			animation.request_animation('Dash-up', self, animal)
+			return
+			
+			
+		if abs(cos(theta)) * x_direction != 0 and abs(sin(theta)) * y_direction != 0:
+			# ok we know that uh fucking this shit is making a digonal input
+			if abs(sin(theta)) * y_direction > 0:
+				animation.request_animation('Dash-right-down', self, animal)
+				return
+			else: 
+				animation.request_animation('Dash-right-up', self, animal)
+				return
+			pass
+		
+		
+	
+	
+	
+	animation.request_animation('Dash-right', self, animal)
+	return
+	
 	pass
 
 func exit(newState: State) -> void:

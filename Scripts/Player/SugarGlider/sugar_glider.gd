@@ -2,6 +2,7 @@
 
 class_name SugarGlider extends ChildStateMachine
 @export var penguin: Penguin
+@export var mole: Mole
 @export var animation: AnimationRequester
 func enter(oldStateMachine: State) ->void:
 	print(current_state)
@@ -13,6 +14,8 @@ func exit(newStateMachine: State) ->void:
 func animal_process_physics(delta:float) -> ChildStateMachine:
 	if Input.is_action_just_pressed("swap_right_animal"):
 		return penguin
+	if Input.is_action_just_pressed("swap_down_animal"):
+		return mole
 	return
 func animal_process_input(event: InputEvent) -> ChildStateMachine:
 	

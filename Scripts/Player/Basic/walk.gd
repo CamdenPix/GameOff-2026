@@ -37,10 +37,7 @@ func process_input(event: InputEvent) -> State:
 	var possible_state : State = additional_process_input_logic(event)
 	if possible_state:
 		return possible_state
-	if Input.is_action_just_pressed("jump"):
-		return jumping_state
-	if Input.is_action_just_pressed("dash"):
-		return dashing_state
+	
 	return null
 
 func process_frame(delta: float) -> State:
@@ -61,6 +58,10 @@ func process_physics(delta: float) -> State:
 	else:
 		idle_started = false
 		idle_timer.stop()
+	if Input.is_action_just_pressed("jump"):
+		return jumping_state
+	if Input.is_action_just_pressed("dash"):
+		return dashing_state
 	var possible_state : State = additional_process_physics_logic(delta)
 	if possible_state:
 		return possible_state
