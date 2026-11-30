@@ -38,30 +38,26 @@ func enter(oldState: State) -> void:
 		# Conform it to a circle. Dashing Diagonally shouldn't cover more distance?
 	var x_direction = 1 if raw_input.x >= 0 else -1
 	var y_direction = 1 if raw_input.y >= 0 else -1
-	if is_nan(abs(cos(theta)) * x_direction) == false:
-		if raw_input.y == 1:
-			animation.request_animation('Dash-down', self, animal)
-			return
-		if raw_input.y == -1:
-			animation.request_animation('Dash-up', self, animal)
-			return
-			
-			
-		if abs(cos(theta)) * x_direction != 0 and abs(sin(theta)) * y_direction != 0:
-			# ok we know that uh fucking this shit is making a digonal input
-			if abs(sin(theta)) * y_direction > 0:
-				animation.request_animation('Dash-right-down', self, animal)
+	if custom_animation_logic == true:
+		if is_nan(abs(cos(theta)) * x_direction) == false:
+			if raw_input.y == 1:
+				animation.request_animation('Dash-down', self, animal)
 				return
-			else: 
-				animation.request_animation('Dash-right-up', self, animal)
+			if raw_input.y == -1:
+				animation.request_animation('Dash-up', self, animal)
 				return
-			pass
-		
-		
-	
-	
-	
-	animation.request_animation('Dash-right', self, animal)
+				
+				
+			if abs(cos(theta)) * x_direction != 0 and abs(sin(theta)) * y_direction != 0:
+				# ok we know that uh fucking this shit is making a digonal input
+				if abs(sin(theta)) * y_direction > 0:
+					animation.request_animation('Dash-right-down', self, animal)
+					return
+				else: 
+					animation.request_animation('Dash-right-up', self, animal)
+					return
+				pass
+		animation.request_animation('Dash-right', self, animal)
 	return
 	
 	pass
