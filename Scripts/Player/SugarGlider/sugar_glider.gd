@@ -21,7 +21,7 @@ func exit(newStateMachine: State) ->void:
 	pass
 
 func animal_process_physics(delta:float) -> ChildStateMachine:
-	if Input.is_action_just_pressed("swap_right_animal"):
+	if Input.is_action_just_pressed("swap_right_animal") or Input.is_action_just_pressed("swap_left_animal"):
 		return penguin
 	if Input.is_action_just_pressed("swap_down_animal"):
 		return mole
