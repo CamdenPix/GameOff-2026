@@ -1,9 +1,12 @@
 @tool
 @abstract
 class_name PlayerTrigger extends Area2D
-
+signal trigger
+func additional_ready() -> void:
+	pass
 
 func _ready() -> void:
+	additional_ready()
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	set_collision_mask_value(1, false)

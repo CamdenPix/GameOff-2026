@@ -2,11 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://boqvrg865hnp8" path="res://scenes/Dirt.tscn" id="1_k4746"]
 [ext_resource type="Texture2D" uid="uid://brsrpw768fk6x" path="res://assets/SpritesheetTesting.png" id="2_fd61i"]
+[ext_resource type="PackedScene" uid="uid://bvnnd120jpi3c" path="res://scenes/dash_unlock.tscn" id="3_7dvkx"]
 [ext_resource type="Texture2D" uid="uid://cqcd1bow7qy27" path="res://assets/SpritesheetUpdate-export.png" id="3_fd61i"]
+[ext_resource type="PackedScene" uid="uid://da2bio2bge831" path="res://scenes/sugar glider unlock.tscn" id="4_rgu62"]
 [ext_resource type="PackedScene" uid="uid://dnrkjtvepm40e" path="res://scenes/spike.tscn" id="4_xksd4"]
+[ext_resource type="Texture2D" uid="uid://d3qpmtfe0x1hg" path="res://assets/big arrow.png" id="7_3nv8e"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_5axjv"]
 scenes/1/scene = ExtResource("1_k4746")
+scenes/2/scene = ExtResource("4_xksd4")
+scenes/3/scene = ExtResource("3_7dvkx")
+scenes/4/scene = ExtResource("4_rgu62")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6tyqo"]
 texture = ExtResource("2_fd61i")
@@ -218,10 +224,31 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_7dvkx"]
 scenes/1/scene = ExtResource("4_xksd4")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d2x3e"]
+texture = ExtResource("7_3nv8e")
+texture_region_size = Vector2i(32, 32)
+0:1/0 = 0
+0:0/0 = 0
+1:0/0 = 0
+1:1/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:3/0 = 0
+2:3/0 = 0
+1:3/0 = 0
+0:3/0 = 0
+0:2/0 = 0
+3:2/0 = 0
+3:1/0 = 0
+2:1/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
 [resource]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_6tyqo")
-sources/0 = SubResource("TileSetScenesCollectionSource_5axjv")
 sources/2 = SubResource("TileSetAtlasSource_xksd4")
 sources/3 = SubResource("TileSetScenesCollectionSource_7dvkx")
+sources/0 = SubResource("TileSetScenesCollectionSource_5axjv")
+sources/5 = SubResource("TileSetAtlasSource_d2x3e")

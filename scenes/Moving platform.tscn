@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dcoe3kijl4y8d"]
+
+[ext_resource type="Script" uid="uid://bp8jjfymqvaf1" path="res://scenes/moving_platform.gd" id="1_giwu2"]
+[ext_resource type="Texture2D" uid="uid://brsrpw768fk6x" path="res://assets/SpritesheetTesting.png" id="2_3bil2"]
+
+[sub_resource type="Curve2D" id="Curve2D_wdw5n"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0)
+}
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qdonj"]
+size = Vector2(96, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_giwu2"]
+atlas = ExtResource("2_3bil2")
+region = Rect2(224, 32, 96, 64)
+
+[node name="MovinPlatform" type="Path2D" unique_id=365511421]
+curve = SubResource("Curve2D_wdw5n")
+script = ExtResource("1_giwu2")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1564433375]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=1754465948]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_qdonj")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=1366940544]
+rotates = false
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="PathFollow2D" unique_id=1442445945]
+remote_path = NodePath("../../AnimatableBody2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1568557836]
+texture = SubResource("AtlasTexture_giwu2")

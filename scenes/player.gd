@@ -13,6 +13,7 @@ class_name Player extends CharacterBody2D
 @onready var gpu_particles_2d: GPUParticles2D = $Animation/GPUParticles2D
 const DEATH_PARTICLES = preload("uid://bwywrqpu0uk0v")
 @onready var camera_man: CameraMan = $Director/CameraMan
+@onready var unlocks: Unlocks = $Unlocks
 
 
 signal player_respawn
@@ -69,6 +70,15 @@ func check_dirt() -> bool:
 		return true
 	return false
 
+func unlock_sugar_glider():
+	unlocks.sugar_glider = true
+	
+func unlock_mole():
+	unlocks.mole = true
+
+func unlock_dash():
+	unlocks.dashing = true
+	
 func target_camera_position(target_position:Vector2):
 	target_position_state.target_position = target_position
 	camera_state_machine.change_state(target_position_state)

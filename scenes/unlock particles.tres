@@ -1,0 +1,11 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://cs003iby1unab"]
+
+[resource]
+particle_flag_disable_z = true
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = 94.739975
+gravity = Vector3(0, 98, 0)
+scale_max = 4.2
+color = Color(0.5460206, 0.37804607, 0.18659532, 1)
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.21999997

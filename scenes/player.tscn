@@ -383,7 +383,7 @@
 [ext_resource type="Texture2D" uid="uid://5jvu7atxqqet" path="res://assets/tile003.png" id="202_vibq4"]
 [ext_resource type="Script" uid="uid://b1qdcjxwqotcu" path="res://Scripts/Player/Mole/mole dirt checker.gd" id="376_uthrd"]
 [ext_resource type="FontFile" uid="uid://3tlslno4rmw5" path="res://assets/KBJellybean.ttf" id="381_edpmo"]
-[ext_resource type="Material" uid="uid://db4u8nhn4gjfd" path="res://scenes/Dirt particles.tres" id="381_vibq4"]
+[ext_resource type="Material" uid="uid://cs003iby1unab" path="res://scenes/unlock particles.tres" id="382_kp8yd"]
 [ext_resource type="Script" uid="uid://dc56a1gnqjasd" path="res://Scripts/Player/unlocks.gd" id="384_mxj7w"]
 
 [sub_resource type="Resource" id="Resource_xy0l7"]
@@ -2268,7 +2268,7 @@ lifetime = 0.3
 explosiveness = 0.8
 use_fixed_seed = true
 seed = 2113162279
-process_material = ExtResource("381_vibq4")
+process_material = ExtResource("382_kp8yd")
 
 [node name="MovementAndData" type="Node" parent="." unique_id=289743144 node_paths=PackedStringArray("sprite", "parent")]
 script = ExtResource("150_i18u8")

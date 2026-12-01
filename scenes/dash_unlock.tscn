@@ -1,6 +1,235 @@
 [gd_scene format=3 uid="uid://bvnnd120jpi3c"]
 
 [ext_resource type="Script" uid="uid://yl5kaj2j18bb" path="res://Scripts/Triggers/dash_unlock.gd" id="1_u5c3j"]
+[ext_resource type="Texture2D" uid="uid://8frv1tav25ly" path="res://assets/Penguin/Unlock/Penguin0000.png" id="2_mens2"]
+[ext_resource type="Texture2D" uid="uid://c4nj8ln1bd0h4" path="res://assets/Penguin/Unlock/Penguin0001.png" id="3_wtptd"]
+[ext_resource type="Texture2D" uid="uid://cca2kpm5ehtum" path="res://assets/Penguin/Unlock/Penguin0002.png" id="4_5tlr8"]
+[ext_resource type="Texture2D" uid="uid://dd0ramn5x2tly" path="res://assets/Penguin/Unlock/Penguin0003.png" id="5_mwtrp"]
+[ext_resource type="Texture2D" uid="uid://cjusowggu17nk" path="res://assets/Penguin/Unlock/Penguin0004.png" id="6_dupg6"]
+[ext_resource type="Texture2D" uid="uid://cgdiym5cl465m" path="res://assets/Penguin/Unlock/Penguin0005.png" id="7_ridme"]
+[ext_resource type="Texture2D" uid="uid://0jy13i08cm31" path="res://assets/Penguin/Unlock/Penguin0006.png" id="8_pb64d"]
+[ext_resource type="Texture2D" uid="uid://co1uvx5n8dkgk" path="res://assets/Penguin/Unlock/Penguin0007.png" id="9_fvs8p"]
+[ext_resource type="Texture2D" uid="uid://c47j5pkwfsjch" path="res://assets/Penguin/Unlock/Penguin0008.png" id="10_uixkj"]
+[ext_resource type="Texture2D" uid="uid://qa1uq4wjcby0" path="res://assets/Penguin/Unlock/Penguin0009.png" id="11_24cty"]
+[ext_resource type="Texture2D" uid="uid://kors6egnui5c" path="res://assets/Penguin/Unlock/Penguin0010.png" id="12_j76cw"]
+[ext_resource type="Texture2D" uid="uid://cn7qu0fcsj6kn" path="res://assets/Penguin/Unlock/Penguin0011.png" id="13_fll6o"]
+[ext_resource type="Texture2D" uid="uid://g6usvekj7760" path="res://assets/Penguin/Unlock/Penguin0012.png" id="14_xwji7"]
+[ext_resource type="Texture2D" uid="uid://wnk37fanmxxx" path="res://assets/Penguin/Unlock/Penguin0013.png" id="15_sq615"]
+[ext_resource type="Texture2D" uid="uid://mmvj1e1vgt07" path="res://assets/Penguin/Unlock/Penguin0014.png" id="16_otcvq"]
+[ext_resource type="Texture2D" uid="uid://ceyumupc0p8aq" path="res://assets/Penguin/Unlock/Penguin0015.png" id="17_56mea"]
+[ext_resource type="Texture2D" uid="uid://vykswq3esre0" path="res://assets/Penguin/Unlock/Penguin0016.png" id="18_6tqgy"]
+[ext_resource type="Texture2D" uid="uid://c2swa0y50piih" path="res://assets/Penguin/Unlock/Penguin0017.png" id="19_odkgg"]
+[ext_resource type="Texture2D" uid="uid://bwjys7e3bbxxj" path="res://assets/Penguin/Unlock/Penguin0018.png" id="20_utqum"]
+[ext_resource type="Texture2D" uid="uid://o0ts6nm3caxc" path="res://assets/Penguin/Unlock/Penguin0019.png" id="21_w2cm1"]
+[ext_resource type="Texture2D" uid="uid://kwqxo28v8o4i" path="res://assets/Penguin/Unlock/Penguin0020.png" id="22_f3m40"]
+[ext_resource type="Texture2D" uid="uid://yd0827bmxr1" path="res://assets/Penguin/Unlock/Penguin0021.png" id="23_eavm4"]
+[ext_resource type="Texture2D" uid="uid://b8rfip6n63mhh" path="res://assets/Penguin/Unlock/Penguin0022.png" id="24_3fj81"]
+[ext_resource type="Texture2D" uid="uid://b3bss73eoh4qy" path="res://assets/Penguin/Unlock/Penguin0023.png" id="25_pd5ro"]
+[ext_resource type="Texture2D" uid="uid://4w0ml7qmlafv" path="res://assets/Penguin/Unlock/Penguin0024.png" id="26_82gcf"]
+[ext_resource type="Texture2D" uid="uid://davgnp48hf2yx" path="res://assets/Penguin/Unlock/Penguin0025.png" id="27_m15uu"]
+[ext_resource type="Texture2D" uid="uid://dto7fxxn15ii4" path="res://assets/Penguin/Unlock/Penguin0026.png" id="28_ebubn"]
+[ext_resource type="Texture2D" uid="uid://8ovt75mvoqhl" path="res://assets/Penguin/Unlock/Penguin0027.png" id="29_qko2u"]
+[ext_resource type="Texture2D" uid="uid://cw3qd51umhqiu" path="res://assets/Penguin/Unlock/Penguin0028.png" id="30_0wvr6"]
+[ext_resource type="Texture2D" uid="uid://duq6exl6prtjc" path="res://assets/Penguin/Unlock/Penguin0029.png" id="31_rebiy"]
+[ext_resource type="Texture2D" uid="uid://dv4nayc7f1q4u" path="res://assets/Penguin/Unlock/Penguin0030.png" id="32_wplyf"]
+[ext_resource type="Texture2D" uid="uid://liysd76ui407" path="res://assets/Penguin/Unlock/Penguin0031.png" id="33_shh83"]
+[ext_resource type="Texture2D" uid="uid://bwsgwfhxfq853" path="res://assets/Penguin/Unlock/Penguin0032.png" id="34_utf8c"]
+[ext_resource type="FontFile" uid="uid://3tlslno4rmw5" path="res://assets/KBJellybean.ttf" id="35_wtptd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qdonj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_mens2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wtptd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5tlr8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_mwtrp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_dupg6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ridme")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_pb64d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_fvs8p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_uixkj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_24cty")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_j76cw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_fll6o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_xwji7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_sq615")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_otcvq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_56mea")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_6tqgy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_odkgg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_utqum")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_w2cm1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_f3m40")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_eavm4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_3fj81")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_pd5ro")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_82gcf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_m15uu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_ebubn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_qko2u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_0wvr6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_rebiy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_wplyf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_shh83")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_utf8c")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 30.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qdonj"]
+size = Vector2(32, 32)
+
+[sub_resource type="Animation" id="Animation_wtptd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Death Label:label_settings:font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Death Label:label_settings:outline_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5tlr8"]
+resource_name = "new_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Death Label:label_settings:font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Death Label:label_settings:outline_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mwtrp"]
+_data = {
+&"RESET": SubResource("Animation_wtptd"),
+&"new_animation": SubResource("Animation_5tlr8")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_dupg6"]
+font = ExtResource("35_wtptd")
+font_color = Color(0, 0, 0, 0)
+outline_size = 4
+outline_color = Color(1, 1, 1, 0)
 
 [node name="DashUnlock" type="Area2D" unique_id=1337378846]
 script = ExtResource("1_u5c3j")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2105711143]
+sprite_frames = SubResource("SpriteFrames_qdonj")
+frame_progress = 0.29069182
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=695327980]
+shape = SubResource("RectangleShape2D_qdonj")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1323424550]
+libraries/ = SubResource("AnimationLibrary_mwtrp")
+
+[node name="Death Label" type="Label" parent="." unique_id=1707218607]
+offset_left = -96.0
+offset_top = -72.0
+offset_right = 118.0
+offset_bottom = -49.0
+text = "Press shift or Right trigger 
+to dash"
+label_settings = SubResource("LabelSettings_dupg6")

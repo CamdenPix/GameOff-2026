@@ -1,0 +1,236 @@
+[gd_scene format=3 uid="uid://da2bio2bge831"]
+
+[ext_resource type="Script" uid="uid://bcd86xusyn7mk" path="res://Scripts/sugar_glider_unlock.gd" id="1_1um3x"]
+[ext_resource type="Texture2D" uid="uid://b20ijk6fc8c71" path="res://assets/SugarGlider/Unlock/SugarGlider0000.png" id="2_1um3x"]
+[ext_resource type="Texture2D" uid="uid://dmqqydwkt30vh" path="res://assets/SugarGlider/Unlock/SugarGlider0001.png" id="3_iuef5"]
+[ext_resource type="Texture2D" uid="uid://cjstlywqd3siq" path="res://assets/SugarGlider/Unlock/SugarGlider0002.png" id="4_jgo8p"]
+[ext_resource type="Texture2D" uid="uid://do8n3uwofamqj" path="res://assets/SugarGlider/Unlock/SugarGlider0003.png" id="5_gry6o"]
+[ext_resource type="Texture2D" uid="uid://gdrfe7ugvse8" path="res://assets/SugarGlider/Unlock/SugarGlider0004.png" id="6_og74c"]
+[ext_resource type="Texture2D" uid="uid://b61s2uul7dvq4" path="res://assets/SugarGlider/Unlock/SugarGlider0005.png" id="7_uae2j"]
+[ext_resource type="Texture2D" uid="uid://c868ao1opn3p4" path="res://assets/SugarGlider/Unlock/SugarGlider0006.png" id="8_kl2v4"]
+[ext_resource type="Texture2D" uid="uid://btvxf3snh4cc4" path="res://assets/SugarGlider/Unlock/SugarGlider0007.png" id="9_m46jl"]
+[ext_resource type="Texture2D" uid="uid://bemawfiyscfq2" path="res://assets/SugarGlider/Unlock/SugarGlider0008.png" id="10_7dr50"]
+[ext_resource type="Texture2D" uid="uid://blrdnwxg27atw" path="res://assets/SugarGlider/Unlock/SugarGlider0009.png" id="11_e2cah"]
+[ext_resource type="Texture2D" uid="uid://cs2gliytbv88l" path="res://assets/SugarGlider/Unlock/SugarGlider0010.png" id="12_gi1m1"]
+[ext_resource type="Texture2D" uid="uid://dujky5tu75sw1" path="res://assets/SugarGlider/Unlock/SugarGlider0011.png" id="13_5voon"]
+[ext_resource type="Texture2D" uid="uid://0fxhw3306sa5" path="res://assets/SugarGlider/Unlock/SugarGlider0012.png" id="14_y2lub"]
+[ext_resource type="Texture2D" uid="uid://djrms0mb2eyw6" path="res://assets/SugarGlider/Unlock/SugarGlider0013.png" id="15_xxh3x"]
+[ext_resource type="Texture2D" uid="uid://dt76urbpcpnu3" path="res://assets/SugarGlider/Unlock/SugarGlider0014.png" id="16_dcwcp"]
+[ext_resource type="Texture2D" uid="uid://c4nj13w1hfde2" path="res://assets/SugarGlider/Unlock/SugarGlider0015.png" id="17_jedqh"]
+[ext_resource type="Texture2D" uid="uid://ccj2mrfio4yjt" path="res://assets/SugarGlider/Unlock/SugarGlider0016.png" id="18_othli"]
+[ext_resource type="Texture2D" uid="uid://cafio02ws2yij" path="res://assets/SugarGlider/Unlock/SugarGlider0017.png" id="19_bgus3"]
+[ext_resource type="Texture2D" uid="uid://0uviyhietckj" path="res://assets/SugarGlider/Unlock/SugarGlider0018.png" id="20_w32og"]
+[ext_resource type="Texture2D" uid="uid://4yojtwikqvpm" path="res://assets/SugarGlider/Unlock/SugarGlider0019.png" id="21_rn1yx"]
+[ext_resource type="Texture2D" uid="uid://c8f2jbe2kxhrg" path="res://assets/SugarGlider/Unlock/SugarGlider0020.png" id="22_sjutl"]
+[ext_resource type="Texture2D" uid="uid://50pxryx6lhc2" path="res://assets/SugarGlider/Unlock/SugarGlider0021.png" id="23_rnuqm"]
+[ext_resource type="Texture2D" uid="uid://ddglb5u4jn2uf" path="res://assets/SugarGlider/Unlock/SugarGlider0022.png" id="24_8hoox"]
+[ext_resource type="Texture2D" uid="uid://du3ymwojm7b3y" path="res://assets/SugarGlider/Unlock/SugarGlider0023.png" id="25_w23n7"]
+[ext_resource type="Texture2D" uid="uid://deukl47f63uie" path="res://assets/SugarGlider/Unlock/SugarGlider0024.png" id="26_0lhvi"]
+[ext_resource type="Texture2D" uid="uid://dv6qhkfx2tvce" path="res://assets/SugarGlider/Unlock/SugarGlider0025.png" id="27_5jmp0"]
+[ext_resource type="Texture2D" uid="uid://1xwrtti4wdsg" path="res://assets/SugarGlider/Unlock/SugarGlider0026.png" id="28_n8l53"]
+[ext_resource type="Texture2D" uid="uid://bvuxygjgqidad" path="res://assets/SugarGlider/Unlock/SugarGlider0027.png" id="29_r31nu"]
+[ext_resource type="Texture2D" uid="uid://d0sbsoy50nem2" path="res://assets/SugarGlider/Unlock/SugarGlider0028.png" id="30_bmkk8"]
+[ext_resource type="Texture2D" uid="uid://bf46iv876m04l" path="res://assets/SugarGlider/Unlock/SugarGlider0029.png" id="31_xit8a"]
+[ext_resource type="Texture2D" uid="uid://d4hkeeevinorn" path="res://assets/SugarGlider/Unlock/SugarGlider0030.png" id="32_ng68w"]
+[ext_resource type="Texture2D" uid="uid://c4ddlwixwdqda" path="res://assets/SugarGlider/Unlock/SugarGlider0031.png" id="33_7dpap"]
+[ext_resource type="Texture2D" uid="uid://dakf58b2pdcwd" path="res://assets/SugarGlider/Unlock/SugarGlider0032.png" id="34_rgyn7"]
+[ext_resource type="FontFile" uid="uid://3tlslno4rmw5" path="res://assets/KBJellybean.ttf" id="35_iuef5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qdonj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1um3x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_iuef5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_jgo8p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gry6o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_og74c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_uae2j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_kl2v4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_m46jl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_7dr50")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_e2cah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_gi1m1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_5voon")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_y2lub")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_xxh3x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_dcwcp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_jedqh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_othli")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_bgus3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_w32og")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_rn1yx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_sjutl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_rnuqm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_8hoox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_w23n7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_0lhvi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_5jmp0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_n8l53")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_r31nu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_bmkk8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_xit8a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_ng68w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_7dpap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_rgyn7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 30.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qdonj"]
+size = Vector2(32, 32)
+
+[sub_resource type="Animation" id="Animation_wtptd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Death Label:label_settings:font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Death Label:label_settings:outline_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5tlr8"]
+resource_name = "new_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Death Label:label_settings:font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Death Label:label_settings:outline_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jgo8p"]
+_data = {
+&"RESET": SubResource("Animation_wtptd"),
+&"new_animation": SubResource("Animation_5tlr8")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_gry6o"]
+font = ExtResource("35_iuef5")
+font_color = Color(0, 0, 0, 0)
+outline_size = 4
+outline_color = Color(1, 1, 1, 0)
+
+[node name="DashUnlock" type="Area2D" unique_id=1337378846]
+script = ExtResource("1_1um3x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2105711143]
+sprite_frames = SubResource("SpriteFrames_qdonj")
+frame_progress = 0.60227567
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=695327980]
+shape = SubResource("RectangleShape2D_qdonj")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1773099886]
+libraries/ = SubResource("AnimationLibrary_jgo8p")
+
+[node name="Death Label" type="Label" parent="." unique_id=25277054]
+offset_left = -96.0
+offset_top = -72.0
+offset_right = 118.0
+offset_bottom = -49.0
+text = "Press up on joystick or  up on keyboard.
+
+or dont im not your dad"
+label_settings = SubResource("LabelSettings_gry6o")
