@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c84xqssu6s0eb"]
+
+[ext_resource type="Script" uid="uid://bi3x3maeysibb" path="res://Scripts/Triggers/spawn particles.gd" id="1_a5wyd"]
+[ext_resource type="Material" uid="uid://bwywrqpu0uk0v" path="res://scenes/death particles.tres" id="1_adabf"]
+
+[node name="GPUParticles2D" type="GPUParticles2D" unique_id=1974138416]
+process_material = ExtResource("1_adabf")
+script = ExtResource("1_a5wyd")

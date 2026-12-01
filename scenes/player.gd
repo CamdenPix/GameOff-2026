@@ -11,6 +11,7 @@ class_name Player extends CharacterBody2D
 @onready var deactive_state_machine: Deactive = $ParentStateMachine/DeactiveStateMachine
 @onready var dead: State = $ParentStateMachine/DeactiveStateMachine/Dead
 @onready var gpu_particles_2d: GPUParticles2D = $Animation/GPUParticles2D
+const DEATH_PARTICLES = preload("uid://bwywrqpu0uk0v")
 
 
 signal player_respawn
@@ -38,8 +39,11 @@ func die():
 	#
 	parent_state_machine.change_state_machine(deactive_state_machine)
 	deactive_state_machine.change_state(dead)
-	gpu_particles_2d.global_position = global_position
-	gpu_particles_2d.emitting = true
+	var particles = SpawnParticles.new()
+	particles.finished.connect(particles.queue_free)
+	add_child(particles)
+	particles.spawn(20, global_position, DEATH_PARTICLES)
+	#gpu_particles_2d.emitting = true
 	animation.request_animation("Death", parent_state_machine.current_state_machine.current_state, parent_state_machine.current_state_machine)
 	animation_player.play("death")
 func respawn():

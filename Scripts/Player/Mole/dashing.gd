@@ -1,4 +1,5 @@
 class_name MoleDashingState extends DashingState
+const DIRT_PARTICLES = preload("uid://db4u8nhn4gjfd")
 
 @export var dirt_area_2d: MoleDirt
 func additional_exit_logic(newState: State) -> void:
@@ -19,7 +20,10 @@ func additional_enter_logic(oldState: State) -> void:
 func additional_process_physics_logic(delta:float) -> State:
 	
 	for dirt in dirt_area_2d.dirt_list:
-		
+		var particles = SpawnParticles.new()
+		particles.finished.connect(particles.queue_free)
+		add_child(particles)
+		particles.spawn(20, dirt.global_position, DIRT_PARTICLES)
 		dirt.queue_free()
 	return
 func additional_process_frame_logic(delta:float) -> State:

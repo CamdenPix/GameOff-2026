@@ -382,6 +382,7 @@
 [ext_resource type="Texture2D" uid="uid://5jvu7atxqqet" path="res://assets/tile003.png" id="202_vibq4"]
 [ext_resource type="Script" uid="uid://b1qdcjxwqotcu" path="res://Scripts/Player/Mole/mole dirt checker.gd" id="376_uthrd"]
 [ext_resource type="FontFile" uid="uid://3tlslno4rmw5" path="res://assets/KBJellybean.ttf" id="381_edpmo"]
+[ext_resource type="Material" uid="uid://db4u8nhn4gjfd" path="res://scenes/Dirt particles.tres" id="381_vibq4"]
 
 [sub_resource type="Resource" id="Resource_xy0l7"]
 script = ExtResource("4_a8ls1")
@@ -1784,24 +1785,6 @@ font_color = Color(0, 0, 0, 0)
 outline_size = 4
 outline_color = Color(1, 1, 1, 0)
 
-[sub_resource type="Gradient" id="Gradient_elu1g"]
-colors = PackedColorArray(0.4403357, 0.44033572, 0.4403357, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_xvevh"]
-gradient = SubResource("Gradient_elu1g")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qdonj"]
-particle_flag_disable_z = true
-angular_velocity_min = -1.6093254e-05
-angular_velocity_max = -1.6093254e-05
-radial_velocity_min = -2.2351742e-05
-radial_velocity_max = 237.53998
-gravity = Vector3(0, 98, 0)
-scale_min = 18.1
-scale_max = 18.1
-color = Color(0.5755904, 0.7258609, 0, 1)
-color_ramp = SubResource("GradientTexture1D_xvevh")
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qdonj"]
 radius = 48.0
 height = 96.0
@@ -2263,12 +2246,11 @@ label_settings = SubResource("LabelSettings_qdonj")
 top_level = true
 emitting = false
 amount = 15
-lifetime = 0.5
-one_shot = true
+lifetime = 0.3
 explosiveness = 0.8
 use_fixed_seed = true
 seed = 2113162279
-process_material = SubResource("ParticleProcessMaterial_qdonj")
+process_material = ExtResource("381_vibq4")
 
 [node name="MovementAndData" type="Node" parent="." unique_id=289743144 node_paths=PackedStringArray("sprite", "parent")]
 script = ExtResource("150_i18u8")

@@ -32,15 +32,6 @@ metadata/_custom_type_script = "uid://csvwcrxf3lmpr"
 position = Vector2(-384, 256)
 shape = SubResource("RectangleShape2D_xvevh")
 
-[node name="KillZone2" type="Area2D" parent="KillZones" unique_id=2129944561]
-position = Vector2(592, 32)
-script = ExtResource("5_5axjv")
-metadata/_custom_type_script = "uid://csvwcrxf3lmpr"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZones/KillZone2" unique_id=120865086]
-position = Vector2(-384, 256)
-shape = SubResource("RectangleShape2D_xvevh")
-
 [node name="Camera Area" type="Node" parent="." unique_id=1957971329]
 
 [node name="CameraBorder" type="StaticBody2D" parent="Camera Area" unique_id=442086884]
