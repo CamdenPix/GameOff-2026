@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cyntaivtxk84s"]
+
+[ext_resource type="Script" uid="uid://b2xe656bxe36j" path="res://Scripts/Triggers/safe_spawn_point.gd" id="1_p8vac"]
+
+[node name="Area2D" type="Area2D" unique_id=556446093]
+script = ExtResource("1_p8vac")

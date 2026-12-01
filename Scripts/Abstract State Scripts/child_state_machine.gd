@@ -30,6 +30,7 @@ var starting_state: State
 var localOldStateMachine: ChildStateMachine
 
 
+
 @export_category("Movement Parameters")
 @export var Jump_Peak_Time: float = .5
 @export var Jump_Fall_Time: float = .5
@@ -54,6 +55,7 @@ var Fall_Gravity: float = 5.0
 var Ground_Acceleration: float = 20.0
 
 #0,.8,.53,1
+@export var current_state_remote_view: String
 
 var current_state: State
 
@@ -76,14 +78,19 @@ func init(parent: Player) -> void:
 	for child in get_children():
 		child.parent = parent
 		child.animal = self
-
+	#print(animal)
+	#print(current_state)
 	change_state(starting_state)
+	#print(current_state)
 
 func change_state(new_state: State) -> void:
 	if current_state:
 		current_state.exit(new_state)
 	var old_state = current_state
 	current_state = new_state
+	if new_state == null:
+		push_error('animal: ' + self.name + 'had a new state be null. if this happened at start of the game check if starting state, deactive state and base state are set')
+		return
 	if new_state.custom_animation_logic == false:
 		if new_state.animation_name == '':
 			push_error('state, ', new_state, ' is missing an animation name and custom animation is not set. Is this Intended?')
@@ -91,8 +98,7 @@ func change_state(new_state: State) -> void:
 			push_error('Animation requester is missing from animal')
 		else:
 			animation_requester.request_animation(new_state.animation_name, new_state, self)
-	if new_state == null:
-		push_error('animal: ' + self.name + 'had a new state be null. if this happened at start of the game check if starting state, deactive state and base state are set')
+	
 	if no_debug_labels == false:
 		debug_state_label.text = new_state.to_string()
 	current_state.enter(old_state)
@@ -127,9 +133,13 @@ func process_frame(delta: float) -> ChildStateMachine:
 	var new_animal = animal_process_frame(delta)
 	if new_animal is ChildStateMachine:
 		return new_animal
+	
+	
 	return
 
-
+#func return_deactive_state_machine():
+	#potiental_deactive_state_machine = deactive_state_machine
+	#pass
 func Calculate_Movement_Parameters()->void:
 	Jump_Gravity = (2*Jump_Height)/pow(Jump_Peak_Time,2)
 	Fall_Gravity = (2*Jump_Height)/pow(Jump_Fall_Time,2)

@@ -4,6 +4,7 @@ class_name IdleState extends State
 @export var walking_state: WalkingState
 @export var jumping_state: JumpingState
 @export var dashing_state: DashingState
+@export var falling_state: FallingState
 func enter(oldState: State) -> void:
 	parent.velocity.x = 0
 	additional_enter_logic(oldState)
@@ -34,6 +35,9 @@ func process_physics(delta: float) -> State:
 	var possible_state : State = additional_process_physics_logic(delta)
 	if possible_state:
 		return possible_state
+		
+	if parent.is_on_floor() == false:
+		return falling_state
 	if Input.is_action_just_pressed("dash"):
 		return dashing_state
 	var raw_input = Vector2(

@@ -5,6 +5,8 @@ var localanimal: ChildStateMachine
 var old_animation: String
 
 func request_animation(animation_name: String, state: State, animal: ChildStateMachine) -> void:
+	if animation_name == 'Death':
+		animated_sprite.play("Death")
 	localanimal = animal
 	#if state is WalkingState and old_animation == 'Land':
 		#queue.append("Walk")

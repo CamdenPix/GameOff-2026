@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://evq3w4ul1st0"]
 
-[ext_resource type="Script" uid="uid://dnsp2xc5r75m3" path="res://Scripts/Player/player_parent_state_machine.gd" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://chc56cy76um8y" path="res://scenes/player.gd" id="1_dqkch"]
 [ext_resource type="Script" uid="uid://dulw1a8cl1ss" path="res://Scripts/Hitboxes and Hurtboxes/Player/player_hurtbox.gd" id="2_4ni07"]
+[ext_resource type="Script" uid="uid://4wdre170v06q" path="res://Scripts/Abstract State Scripts/parent_state_machine.gd" id="3_elu1g"]
 [ext_resource type="Script" uid="uid://cbhkkp231asff" path="res://Scripts/Player/Mole/mole.gd" id="4_4ofje"]
 [ext_resource type="Script" uid="uid://cwjt0dqonkxtr" path="res://Scripts/Abstract State Scripts/animal_resource.gd" id="4_a8ls1"]
 [ext_resource type="Script" uid="uid://dxeweak6lj7vg" path="res://Scripts/Player/SugarGlider/sugar_glider.gd" id="5_au8ao"]
@@ -39,6 +39,7 @@
 [ext_resource type="Script" uid="uid://83xiyqey3mnc" path="res://Scripts/Camera System/Director/camera_man.gd" id="29_gl8cc"]
 [ext_resource type="Script" uid="uid://df34spxh2c31n" path="res://Scripts/Camera System/Camera Border/target_position.gd" id="29_wqfne"]
 [ext_resource type="Script" uid="uid://brsokjsk4nyul" path="res://Scripts/Player/animation.gd" id="32_dqoq3"]
+[ext_resource type="Script" uid="uid://bhjdxrjlg7mc7" path="res://Scripts/Player/Deactive/dead.gd" id="32_elu1g"]
 [ext_resource type="Texture2D" uid="uid://6u8yl01cox0x" path="res://assets/Penguin/Jump/Penguin0000.png" id="33_y8tjj"]
 [ext_resource type="Texture2D" uid="uid://2k45rjuriwri" path="res://assets/Penguin/Jump/Penguin0001.png" id="34_6ptwb"]
 [ext_resource type="Texture2D" uid="uid://ccx3kj13run7s" path="res://assets/Penguin/Jump/Penguin0002.png" id="35_8pj6w"]
@@ -375,7 +376,12 @@
 [ext_resource type="Texture2D" uid="uid://btsebek3fmhgw" path="res://assets/SugarGlider/Dash-right-up/SugarGlider0008.png" id="178_pe6vi"]
 [ext_resource type="Texture2D" uid="uid://lj2m2ej2cqn5" path="res://assets/SugarGlider/Dash-right-up/SugarGlider0009.png" id="179_04jkg"]
 [ext_resource type="Texture2D" uid="uid://deqhfxabjml11" path="res://assets/SugarGlider/Dash-right-up/SugarGlider0010.png" id="180_gqjwt"]
+[ext_resource type="Texture2D" uid="uid://bsr24a2c56kud" path="res://assets/tile000.png" id="199_x6nws"]
+[ext_resource type="Texture2D" uid="uid://h54g4a6kmd77" path="res://assets/tile001.png" id="200_edpmo"]
+[ext_resource type="Texture2D" uid="uid://cghiwussdk6w7" path="res://assets/tile002.png" id="201_elu1g"]
+[ext_resource type="Texture2D" uid="uid://5jvu7atxqqet" path="res://assets/tile003.png" id="202_vibq4"]
 [ext_resource type="Script" uid="uid://b1qdcjxwqotcu" path="res://Scripts/Player/Mole/mole dirt checker.gd" id="376_uthrd"]
+[ext_resource type="FontFile" uid="uid://3tlslno4rmw5" path="res://assets/KBJellybean.ttf" id="381_edpmo"]
 
 [sub_resource type="Resource" id="Resource_xy0l7"]
 script = ExtResource("4_a8ls1")
@@ -394,6 +400,15 @@ height = 60.0
 [sub_resource type="Resource" id="Resource_xvevh"]
 script = ExtResource("4_a8ls1")
 shape = SubResource("CapsuleShape2D_n6h62")
+metadata/_custom_type_script = "uid://cwjt0dqonkxtr"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_elu1g"]
+radius = 0.005
+height = 0.01
+
+[sub_resource type="Resource" id="Resource_elu1g"]
+script = ExtResource("4_a8ls1")
+shape = SubResource("CapsuleShape2D_elu1g")
 metadata/_custom_type_script = "uid://cwjt0dqonkxtr"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_487ah"]
@@ -1011,6 +1026,23 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("199_x6nws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("200_edpmo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("201_elu1g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("202_vibq4")
+}],
+"loop": 1,
+"name": &"Death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("165_avodt")
 }],
 "loop": 1,
@@ -1613,6 +1645,163 @@ animations = [{
 "speed": 30.0
 }]
 
+[sub_resource type="Animation" id="Animation_x6nws"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Death Label:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Death Label:label_settings:outline_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Death Label:label_settings:font_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_edpmo"]
+resource_name = "death"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4, 9.903382),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-5.28, -18.176), Vector2(0, -45)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.2153838, 5.1874857, 7.909844),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.4886922, 0.4712389, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Death Label:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.19999999),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Death Label:label_settings:outline_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.4117647)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Death Label:label_settings:font_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.6117647)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_elu1g"]
+_data = {
+&"RESET": SubResource("Animation_x6nws"),
+&"death": SubResource("Animation_edpmo")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_qdonj"]
+font = ExtResource("381_edpmo")
+font_color = Color(0, 0, 0, 0)
+outline_size = 4
+outline_color = Color(1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_elu1g"]
+colors = PackedColorArray(0.4403357, 0.44033572, 0.4403357, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xvevh"]
+gradient = SubResource("Gradient_elu1g")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qdonj"]
+particle_flag_disable_z = true
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = -1.6093254e-05
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = 237.53998
+gravity = Vector3(0, 98, 0)
+scale_min = 18.1
+scale_max = 18.1
+color = Color(0.5755904, 0.7258609, 0, 1)
+color_ramp = SubResource("GradientTexture1D_xvevh")
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qdonj"]
 radius = 48.0
 height = 96.0
@@ -1634,13 +1823,14 @@ metadata/_custom_type_script = "uid://dulw1a8cl1ss"
 wait_time = 3.0
 one_shot = true
 
-[node name="ParentStateMachine" type="Node" parent="." unique_id=661096403 node_paths=PackedStringArray("debug_state_machine_label", "starting_state_machine", "animal_changer", "deactive_state", "base_state")]
-script = ExtResource("1_3vyb7")
-debug_state_machine_label = NodePath("../AnimalLabel")
+[node name="ParentStateMachine" type="Node" parent="." unique_id=661096403 node_paths=PackedStringArray("debug_state_machine_label", "starting_state_machine", "animal_changer", "deactive_state", "base_state", "sugar_glider")]
+script = ExtResource("3_elu1g")
+debug_state_machine_label = NodePath("../StateLabel")
 starting_state_machine = NodePath("Penguin")
 animal_changer = NodePath("../AnimalChanger")
 deactive_state = NodePath("DeactiveStateMachine")
 base_state = NodePath("Penguin")
+sugar_glider = NodePath("SugarGlider")
 
 [node name="Mole" type="Node" parent="ParentStateMachine" unique_id=1036266363 node_paths=PackedStringArray("penguin", "sugar_glider", "animation", "animation_requester", "debug_state_label", "starting_state", "falling_state", "walking_state", "dashing_state", "deactive_state", "base_state")]
 script = ExtResource("4_4ofje")
@@ -1715,11 +1905,12 @@ dashing_state = NodePath("../Dashing")
 movement_and_data = NodePath("../../../MovementAndData")
 animation_name = "JumpToFreeFall"
 
-[node name="Idle" type="Node" parent="ParentStateMachine/Mole" unique_id=730308679 node_paths=PackedStringArray("walking_state", "jumping_state", "dashing_state")]
+[node name="Idle" type="Node" parent="ParentStateMachine/Mole" unique_id=730308679 node_paths=PackedStringArray("walking_state", "jumping_state", "dashing_state", "falling_state")]
 script = ExtResource("9_xam8b")
 walking_state = NodePath("../Walking")
 jumping_state = NodePath("../Jumping")
 dashing_state = NodePath("../Dashing")
+falling_state = NodePath("../Falling")
 animation_name = "Idle"
 
 [node name="Landing" type="Node" parent="ParentStateMachine/Mole" unique_id=358145160 node_paths=PackedStringArray("idle_timer", "idle_state", "walking_state", "jumping_state")]
@@ -1810,11 +2001,12 @@ movement_and_data = NodePath("../../../MovementAndData")
 animation_name = "JumpToFreeFall"
 custom_animation_logic = true
 
-[node name="Idle" type="Node" parent="ParentStateMachine/SugarGlider" unique_id=2046551464 node_paths=PackedStringArray("walking_state", "jumping_state", "dashing_state")]
+[node name="Idle" type="Node" parent="ParentStateMachine/SugarGlider" unique_id=2046551464 node_paths=PackedStringArray("walking_state", "jumping_state", "dashing_state", "falling_state")]
 script = ExtResource("10_fr8ja")
 walking_state = NodePath("../Walking")
 jumping_state = NodePath("../Jumping")
 dashing_state = NodePath("../Dashing")
+falling_state = NodePath("../Falling")
 animation_name = "Idle"
 
 [node name="Landing" type="Node" parent="ParentStateMachine/SugarGlider" unique_id=1490033888 node_paths=PackedStringArray("idle_timer", "idle_state", "walking_state", "jumping_state")]
@@ -1848,8 +2040,8 @@ starting_state = NodePath("Jumping")
 falling_state = NodePath("Falling")
 walking_state = NodePath("Walking")
 dashing_state = NodePath("Dashing")
-deactive_state = NodePath("Idle")
-base_state = NodePath("Walking")
+deactive_state = NodePath("../Mole/Falling")
+base_state = NodePath("Idle")
 Jump_Height = 60.0
 Ground_Acceleration_Time = 0.3
 Ground_Max_Speed = 250.0
@@ -1915,11 +2107,12 @@ dashing_state = NodePath("../Dashing")
 movement_and_data = NodePath("../../../MovementAndData")
 animation_name = "JumpToFreeFall"
 
-[node name="Idle" type="Node" parent="ParentStateMachine/Penguin" unique_id=669207662 node_paths=PackedStringArray("walking_state", "jumping_state", "dashing_state")]
+[node name="Idle" type="Node" parent="ParentStateMachine/Penguin" unique_id=669207662 node_paths=PackedStringArray("walking_state", "jumping_state", "dashing_state", "falling_state")]
 script = ExtResource("27_mcvyg")
 walking_state = NodePath("../Walking")
 jumping_state = NodePath("../Jumping")
 dashing_state = NodePath("../Dashing")
+falling_state = NodePath("../Falling")
 animation_name = "Idle"
 
 [node name="Landing" type="Node" parent="ParentStateMachine/Penguin" unique_id=1418232212 node_paths=PackedStringArray("idle_timer", "idle_state", "walking_state")]
@@ -1932,16 +2125,26 @@ animation_name = "Land"
 [node name="Timer" type="Timer" parent="ParentStateMachine/Penguin/Landing" unique_id=1918899092]
 one_shot = true
 
-[node name="DeactiveStateMachine" type="Node" parent="ParentStateMachine" unique_id=1196446141 node_paths=PackedStringArray("debug_state_label", "starting_state", "deactive_state", "base_state")]
+[node name="DeactiveStateMachine" type="Node" parent="ParentStateMachine" unique_id=1196446141 node_paths=PackedStringArray("animation_requester", "debug_state_label", "starting_state", "falling_state", "walking_state", "dashing_state", "deactive_state", "base_state", "parent")]
 script = ExtResource("12_f1ej7")
+animation_requester = NodePath("../../Animation")
+animal_resource = SubResource("Resource_elu1g")
 debug_state_label = NodePath("../../StateLabel")
 no_debug_labels = true
-starting_state = NodePath("Deactive")
+starting_state = NodePath("Dead")
+falling_state = NodePath("Deactive")
+walking_state = NodePath("Deactive")
+dashing_state = NodePath("Deactive")
 deactive_state = NodePath("Deactive")
-base_state = NodePath("Deactive")
+base_state = NodePath("Dead")
+parent = NodePath("../..")
 
 [node name="Deactive" type="Node" parent="ParentStateMachine/DeactiveStateMachine" unique_id=1954404007]
 script = ExtResource("13_oprun")
+custom_animation_logic = true
+
+[node name="Dead" type="Node" parent="ParentStateMachine/DeactiveStateMachine" unique_id=429451479]
+script = ExtResource("32_elu1g")
 custom_animation_logic = true
 
 [node name="AnimalLabel" type="Label" parent="." unique_id=502794606]
@@ -2039,8 +2242,33 @@ animated_sprite = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Animation" unique_id=518083453]
 sprite_frames = SubResource("SpriteFrames_xvevh")
-animation = &"Dash-up-SugarGlider"
+animation = &"Death"
 autoplay = "Walk-Penguin"
+frame_progress = 0.20483898
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Animation" unique_id=535540279]
+root_node = NodePath("../AnimatedSprite2D")
+libraries/ = SubResource("AnimationLibrary_elu1g")
+
+[node name="Death Label" type="Label" parent="Animation" unique_id=191342422]
+visible = false
+offset_left = -96.0
+offset_top = -72.0
+offset_right = 118.0
+offset_bottom = -49.0
+text = "press any key to continue"
+label_settings = SubResource("LabelSettings_qdonj")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Animation" unique_id=1058487800]
+top_level = true
+emitting = false
+amount = 15
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.8
+use_fixed_seed = true
+seed = 2113162279
+process_material = SubResource("ParticleProcessMaterial_qdonj")
 
 [node name="MovementAndData" type="Node" parent="." unique_id=289743144 node_paths=PackedStringArray("sprite", "parent")]
 script = ExtResource("150_i18u8")
@@ -2070,6 +2298,7 @@ shape = SubResource("CapsuleShape2D_qdonj")
 [connection signal="timeout" from="ParentStateMachine/Penguin/Dashing/Timer" to="ParentStateMachine/Penguin/Dashing" method="_on_timer_timeout"]
 [connection signal="timeout" from="ParentStateMachine/Penguin/Jumping/Timer" to="ParentStateMachine/Penguin/Jumping" method="hang_timer_timeout"]
 [connection signal="timeout" from="ParentStateMachine/Penguin/Landing/Timer" to="ParentStateMachine/Penguin/Landing" method="_on_timer_timeout"]
+[connection signal="respawn" from="ParentStateMachine/DeactiveStateMachine/Dead" to="." method="_on_dead_respawn"]
 [connection signal="change_shape" from="AnimalChanger" to="Player_Hurtbox" method="swap_form"]
 [connection signal="animation_finished" from="Animation/AnimatedSprite2D" to="Animation" method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="DirtArea2D" to="DirtArea2D" method="_on_body_entered"]

@@ -1,4 +1,3 @@
-@abstract
 class_name ParentStateMachine extends Node
 @export 
 var debug_state_machine_label : Label

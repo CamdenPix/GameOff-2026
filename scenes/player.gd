@@ -6,10 +6,20 @@ class_name Player extends CharacterBody2D
 @onready var sprite: AnimatedSprite2D = $Animation/AnimatedSprite2D
 @onready var mole: Mole = $ParentStateMachine/Mole
 @onready var mole_dashing_state: MoleDashingState = $ParentStateMachine/Mole/Dashing
+@onready var animation: AnimationRequester = $Animation
+@onready var animation_player: AnimationPlayer = $Animation/AnimationPlayer
+@onready var deactive_state_machine: Deactive = $ParentStateMachine/DeactiveStateMachine
+@onready var dead: State = $ParentStateMachine/DeactiveStateMachine/Dead
+@onready var gpu_particles_2d: GPUParticles2D = $Animation/GPUParticles2D
 
 
+signal player_respawn
+
+var safe_spawn_location: Vector2
 func _ready() -> void:
+	animation_player.play("RESET")
 	parent_state_machine.init(self)
+	safe_spawn_location = global_position
 	
 func _physics_process(delta: float) -> void:
 	var text_velocity: String = "X: " + str(velocity.x) + "\n Y:" + str(velocity.y)
@@ -20,7 +30,25 @@ func _physics_process(delta: float) -> void:
 	#else:
 		#sprite.flip_h = false
 	move_and_slide()
+func new_safe_spawn_location(location: Vector2):
+	safe_spawn_location = location
+func die():
+	velocity.x = 0
+	velocity.y = 0
+	#
+	parent_state_machine.change_state_machine(deactive_state_machine)
+	deactive_state_machine.change_state(dead)
+	gpu_particles_2d.global_position = global_position
+	gpu_particles_2d.emitting = true
+	animation.request_animation("Death", parent_state_machine.current_state_machine.current_state, parent_state_machine.current_state_machine)
+	animation_player.play("death")
+func respawn():
+	#await get_tree().create_timer(.5).timeout
+	animation_player.play("RESET")
+	global_position = safe_spawn_location
 	
+	parent_state_machine.change_state_machine(parent_state_machine.base_state)
+	parent_state_machine.base_state.change_state(parent_state_machine.base_state.base_state)
 func _input(event: InputEvent) -> void:
 	parent_state_machine.process_input(event)
 
@@ -37,3 +65,9 @@ func target_camera_position(target_position:Vector2):
 
 func return_camera_state_machine_to_default():
 	camera_state_machine.change_state(camera_state_machine.base_state)
+
+
+func _on_dead_respawn() -> void:
+	player_respawn.emit()
+	respawn()
+	pass # Replace with function body.
