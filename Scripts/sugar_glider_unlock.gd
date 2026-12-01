@@ -7,7 +7,7 @@ func additional_ready() -> void:
 	animated_sprite_2d.play('default')
 func use_enter_trigger(body:Node2D) -> void:
 	if body is Player:
-		body.unlock_mole()
+		body.unlock_sugar_glider()
 		var particles = SpawnParticles.new()
 		particles.finished.connect(particles.queue_free)
 		add_child(particles)

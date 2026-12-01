@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://da2bio2bge831" path="res://scenes/sugar glider unlock.tscn" id="4_rgu62"]
 [ext_resource type="PackedScene" uid="uid://dnrkjtvepm40e" path="res://scenes/spike.tscn" id="4_xksd4"]
 [ext_resource type="Texture2D" uid="uid://d3qpmtfe0x1hg" path="res://assets/big arrow.png" id="7_3nv8e"]
+[ext_resource type="Texture2D" uid="uid://expfnyu3ylbm" path="res://assets/right arrow.png" id="7_d2x3e"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_5axjv"]
 scenes/1/scene = ExtResource("1_k4746")
@@ -224,6 +225,21 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_7dvkx"]
 scenes/1/scene = ExtResource("4_xksd4")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0vfa5"]
+texture = ExtResource("7_d2x3e")
+texture_region_size = Vector2i(32, 32)
+1:1/0 = 0
+2:2/0 = 0
+1:2/0 = 0
+2:1/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+3:2/0 = 0
+0:2/0 = 0
+0:1/0 = 0
+3:1/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d2x3e"]
 texture = ExtResource("7_3nv8e")
 texture_region_size = Vector2i(32, 32)
@@ -252,3 +268,4 @@ sources/2 = SubResource("TileSetAtlasSource_xksd4")
 sources/3 = SubResource("TileSetScenesCollectionSource_7dvkx")
 sources/0 = SubResource("TileSetScenesCollectionSource_5axjv")
 sources/5 = SubResource("TileSetAtlasSource_d2x3e")
+sources/4 = SubResource("TileSetAtlasSource_0vfa5")

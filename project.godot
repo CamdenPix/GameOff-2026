@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="GameOff-2026"
-run/main_scene="uid://cjab4v5cyduau"
+run/main_scene="uid://wg7dwonl0lb4"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0.19696802, 0.84071916, 0.7568201, 1)
 boot_splash/show_image=false

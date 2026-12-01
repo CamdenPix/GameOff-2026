@@ -415,7 +415,7 @@ shape = SubResource("CapsuleShape2D_elu1g")
 metadata/_custom_type_script = "uid://cwjt0dqonkxtr"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_487ah"]
-size = Vector2(960, 1080)
+size = Vector2(960, 540)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xvevh"]
 animations = [{
@@ -1835,6 +1835,7 @@ deactive_state = NodePath("Idle")
 base_state = NodePath("Jumping")
 Jump_Fall_Time = 0.25
 Jump_Height = 70.0
+Jump_Distance = 150.0
 Ground_Acceleration_Time = 0.3
 Ground_Max_Speed = 150.0
 
@@ -2014,7 +2015,7 @@ script = ExtResource("21_u71l1")
 falling_state = NodePath("../Falling")
 fake_animal = NodePath("FakeAnimal")
 landing_state = NodePath("../Landing")
-dashing_state = NodePath("../../Mole/Dashing")
+dashing_state = NodePath("../Dashing")
 movement_and_data = NodePath("../../../MovementAndData")
 animation_name = "JumpToFreeFall"
 
