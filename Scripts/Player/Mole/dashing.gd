@@ -1,10 +1,13 @@
 class_name MoleDashingState extends DashingState
 const DIRT_PARTICLES = preload("uid://db4u8nhn4gjfd")
-
+signal mole_dashing
+signal mole_done_dashing
 @export var dirt_area_2d: MoleDirt
 func additional_exit_logic(newState: State) -> void:
+	mole_done_dashing.emit()
 	return
 func additional_enter_logic(oldState: State) -> void:
+	mole_dashing.emit()
 	
 	var raw_input = Vector2(
 		Input.get_action_strength("move_right") - Input.get_action_strength("move_left"),

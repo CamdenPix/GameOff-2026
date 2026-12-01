@@ -15,7 +15,8 @@ const DEATH_PARTICLES = preload("uid://bwywrqpu0uk0v")
 
 
 signal player_respawn
-
+signal turn_dirt_collison_off
+signal turn_dirt_collison_on
 var safe_spawn_location: Vector2
 func _ready() -> void:
 	animation_player.play("RESET")
@@ -74,4 +75,14 @@ func return_camera_state_machine_to_default():
 func _on_dead_respawn() -> void:
 	player_respawn.emit()
 	respawn()
+	pass # Replace with function body.
+
+
+func _on_dashing_mole_dashing() -> void:
+	turn_dirt_collison_off.emit()
+	pass # Replace with function body.
+
+
+func _on_dashing_mole_done_dashing() -> void:
+	turn_dirt_collison_on.emit()
 	pass # Replace with function body.
