@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bvnnd120jpi3c"]
+
+[ext_resource type="Script" uid="uid://yl5kaj2j18bb" path="res://Scripts/Triggers/dash_unlock.gd" id="1_u5c3j"]
+
+[node name="DashUnlock" type="Area2D" unique_id=1337378846]
+script = ExtResource("1_u5c3j")

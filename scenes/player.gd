@@ -12,6 +12,7 @@ class_name Player extends CharacterBody2D
 @onready var dead: State = $ParentStateMachine/DeactiveStateMachine/Dead
 @onready var gpu_particles_2d: GPUParticles2D = $Animation/GPUParticles2D
 const DEATH_PARTICLES = preload("uid://bwywrqpu0uk0v")
+@onready var camera_man: CameraMan = $Director/CameraMan
 
 
 signal player_respawn
@@ -48,9 +49,13 @@ func die():
 	animation.request_animation("Death", parent_state_machine.current_state_machine.current_state, parent_state_machine.current_state_machine)
 	animation_player.play("death")
 func respawn():
+	
 	#await get_tree().create_timer(.5).timeout
 	animation_player.play("RESET")
 	global_position = safe_spawn_location
+	camera_man.set_collision_mask_value(6, false)
+	camera_man.global_position = global_position
+	camera_man.set_collision_mask_value(6, true)
 	
 	parent_state_machine.change_state_machine(parent_state_machine.base_state)
 	parent_state_machine.base_state.change_state(parent_state_machine.base_state.base_state)

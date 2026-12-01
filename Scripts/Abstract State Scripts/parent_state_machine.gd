@@ -16,6 +16,7 @@ signal animal_request(current_animal, new_animal)
 @export var deactive_state: ChildStateMachine
 @export var base_state: ChildStateMachine
 @export var sugar_glider: SugarGlider
+@export var unlocks: Unlocks
 
 func init(parent: Player) -> void:
 	for child_state in get_children():
@@ -24,10 +25,15 @@ func init(parent: Player) -> void:
 	animal_changer.request_new_animal(current_state_machine, starting_state_machine)
 func change_state_machine(new_state_machine: ChildStateMachine) -> void:
 	if current_state_machine:
+		if new_state_machine is SugarGlider and unlocks.sugar_glider == false:
+			return
+		if new_state_machine is Mole and unlocks.mole == false:
+			return
 		animal_request.emit(current_state_machine, new_state_machine)
 		if animal_changer.request_new_animal(current_state_machine, new_state_machine) == false:
 			print('Failed to swtich states')
 			return
+		
 	if current_state_machine:
 		current_state_machine.exit(new_state_machine)
 	var old_state_machine = current_state_machine

@@ -29,7 +29,7 @@ func process_physics(delta: float) -> State:
 		parent.velocity.y *= .4
 		released = true
 	if abs(parent.velocity.x) <= animal.Ground_Max_Speed:
-		movement_and_data.move(delta, animal)
+		movement_and_data.air_move(delta, animal)
 	else:
 		var dir = 1 if parent.velocity.x > 0 else -1
 		var slowdown_coefficent = 1 if abs(dir+raw_input.x) > 1 else 7*(1+abs(raw_input.x))

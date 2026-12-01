@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://ckclt5pagtcw4" path="res://Scripts/Player/SugarGlider/gliding.gd" id="21_u71l1"]
 [ext_resource type="Script" uid="uid://bxh0gc13ppu0l" path="res://Scripts/Player/animal_changer.gd" id="22_a38lo"]
 [ext_resource type="Script" uid="uid://cpdmx1rkve6kg" path="res://Scripts/Player/Penguin/penguin_state_machine.gd" id="22_dqoq3"]
+[ext_resource type="Script" uid="uid://mw2thhqrbm42" path="res://Scripts/Player/SugarGlider/fake_animal.gd" id="22_kp8yd"]
 [ext_resource type="Script" uid="uid://dfsx7hyey2hry" path="res://Scripts/Player/Penguin/walk.gd" id="23_y8tjj"]
 [ext_resource type="Script" uid="uid://dnhrse1kxmi5r" path="res://Scripts/Player/Penguin/dash.gd" id="24_4tsya"]
 [ext_resource type="Texture2D" uid="uid://cingnt5lrcoku" path="res://icon.svg" id="24_wqfne"]
@@ -383,6 +384,7 @@
 [ext_resource type="Script" uid="uid://b1qdcjxwqotcu" path="res://Scripts/Player/Mole/mole dirt checker.gd" id="376_uthrd"]
 [ext_resource type="FontFile" uid="uid://3tlslno4rmw5" path="res://assets/KBJellybean.ttf" id="381_edpmo"]
 [ext_resource type="Material" uid="uid://db4u8nhn4gjfd" path="res://scenes/Dirt particles.tres" id="381_vibq4"]
+[ext_resource type="Script" uid="uid://dc56a1gnqjasd" path="res://Scripts/Player/unlocks.gd" id="384_mxj7w"]
 
 [sub_resource type="Resource" id="Resource_xy0l7"]
 script = ExtResource("4_a8ls1")
@@ -413,7 +415,7 @@ shape = SubResource("CapsuleShape2D_elu1g")
 metadata/_custom_type_script = "uid://cwjt0dqonkxtr"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_487ah"]
-size = Vector2(640, 360)
+size = Vector2(960, 1080)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xvevh"]
 animations = [{
@@ -1758,7 +1760,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.4117647)]
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -1806,7 +1808,7 @@ metadata/_custom_type_script = "uid://dulw1a8cl1ss"
 wait_time = 3.0
 one_shot = true
 
-[node name="ParentStateMachine" type="Node" parent="." unique_id=661096403 node_paths=PackedStringArray("debug_state_machine_label", "starting_state_machine", "animal_changer", "deactive_state", "base_state", "sugar_glider")]
+[node name="ParentStateMachine" type="Node" parent="." unique_id=661096403 node_paths=PackedStringArray("debug_state_machine_label", "starting_state_machine", "animal_changer", "deactive_state", "base_state", "sugar_glider", "unlocks")]
 script = ExtResource("3_elu1g")
 debug_state_machine_label = NodePath("../StateLabel")
 starting_state_machine = NodePath("Penguin")
@@ -1814,14 +1816,16 @@ animal_changer = NodePath("../AnimalChanger")
 deactive_state = NodePath("DeactiveStateMachine")
 base_state = NodePath("Penguin")
 sugar_glider = NodePath("SugarGlider")
+unlocks = NodePath("../Unlocks")
 
-[node name="Mole" type="Node" parent="ParentStateMachine" unique_id=1036266363 node_paths=PackedStringArray("penguin", "sugar_glider", "animation", "animation_requester", "debug_state_label", "starting_state", "falling_state", "walking_state", "dashing_state", "deactive_state", "base_state")]
+[node name="Mole" type="Node" parent="ParentStateMachine" unique_id=1036266363 node_paths=PackedStringArray("penguin", "sugar_glider", "animation", "animation_requester", "unlocks", "debug_state_label", "starting_state", "falling_state", "walking_state", "dashing_state", "deactive_state", "base_state")]
 script = ExtResource("4_4ofje")
 penguin = NodePath("../Penguin")
 sugar_glider = NodePath("../SugarGlider")
 animation = NodePath("../../Animation")
 animation_requester = NodePath("../../Animation")
 animal_resource = SubResource("Resource_xy0l7")
+unlocks = NodePath("../../Unlocks")
 debug_state_label = NodePath("../../StateLabel")
 starting_state = NodePath("Jumping")
 falling_state = NodePath("Falling")
@@ -1907,7 +1911,7 @@ animation_name = "Land"
 [node name="Timer" type="Timer" parent="ParentStateMachine/Mole/Landing" unique_id=1632944183]
 one_shot = true
 
-[node name="SugarGlider" type="Node" parent="ParentStateMachine" unique_id=1275720363 node_paths=PackedStringArray("penguin", "mole", "animation", "gliding_state", "animation_requester", "debug_state_label", "starting_state", "falling_state", "walking_state", "dashing_state", "deactive_state", "base_state", "parent")]
+[node name="SugarGlider" type="Node" parent="ParentStateMachine" unique_id=1275720363 node_paths=PackedStringArray("penguin", "mole", "animation", "gliding_state", "animation_requester", "unlocks", "debug_state_label", "starting_state", "falling_state", "walking_state", "dashing_state", "deactive_state", "base_state", "parent")]
 script = ExtResource("5_au8ao")
 penguin = NodePath("../Penguin")
 mole = NodePath("../Mole")
@@ -1915,6 +1919,7 @@ animation = NodePath("../../Animation")
 gliding_state = NodePath("Gliding")
 animation_requester = NodePath("../../Animation")
 animal_resource = SubResource("Resource_gvmy4")
+unlocks = NodePath("../../Unlocks")
 debug_state_label = NodePath("../../StateLabel")
 starting_state = NodePath("Idle")
 falling_state = NodePath("Falling")
@@ -1923,6 +1928,7 @@ dashing_state = NodePath("Dashing")
 deactive_state = NodePath("Idle")
 base_state = NodePath("Idle")
 Jump_Height = 100.0
+Jump_Distance = 180.0
 Ground_Acceleration_Time = 0.25
 parent = NodePath("../..")
 
@@ -2003,21 +2009,30 @@ animation_name = "Land"
 [node name="Timer" type="Timer" parent="ParentStateMachine/SugarGlider/Landing" unique_id=639162443]
 one_shot = true
 
-[node name="Gliding" type="Node" parent="ParentStateMachine/SugarGlider" unique_id=571622444 node_paths=PackedStringArray("falling_state", "landing_state", "dashing_state", "movement_and_data")]
+[node name="Gliding" type="Node" parent="ParentStateMachine/SugarGlider" unique_id=571622444 node_paths=PackedStringArray("falling_state", "fake_animal", "landing_state", "dashing_state", "movement_and_data")]
 script = ExtResource("21_u71l1")
 falling_state = NodePath("../Falling")
+fake_animal = NodePath("FakeAnimal")
 landing_state = NodePath("../Landing")
 dashing_state = NodePath("../../Mole/Dashing")
 movement_and_data = NodePath("../../../MovementAndData")
 animation_name = "JumpToFreeFall"
 
-[node name="Penguin" type="Node" parent="ParentStateMachine" unique_id=607612719 node_paths=PackedStringArray("sugar_glider", "mole", "animation", "animation_requester", "debug_state_label", "starting_state", "falling_state", "walking_state", "dashing_state", "deactive_state", "base_state")]
+[node name="FakeAnimal" type="Node" parent="ParentStateMachine/SugarGlider/Gliding" unique_id=1663928675]
+script = ExtResource("22_kp8yd")
+Jump_Fall_Time = 3.0
+Jump_Height = 100.0
+Jump_Distance = 640.0
+Ground_Acceleration_Time = 0.25
+
+[node name="Penguin" type="Node" parent="ParentStateMachine" unique_id=607612719 node_paths=PackedStringArray("sugar_glider", "mole", "animation", "animation_requester", "unlocks", "debug_state_label", "starting_state", "falling_state", "walking_state", "dashing_state", "deactive_state", "base_state")]
 script = ExtResource("22_dqoq3")
 sugar_glider = NodePath("../SugarGlider")
 mole = NodePath("../Mole")
 animation = NodePath("../../Animation")
 animation_requester = NodePath("../../Animation")
 animal_resource = SubResource("Resource_xvevh")
+unlocks = NodePath("../../Unlocks")
 debug_state_label = NodePath("../../StateLabel")
 starting_state = NodePath("Jumping")
 falling_state = NodePath("Falling")
@@ -2025,7 +2040,8 @@ walking_state = NodePath("Walking")
 dashing_state = NodePath("Dashing")
 deactive_state = NodePath("../Mole/Falling")
 base_state = NodePath("Idle")
-Jump_Height = 60.0
+Jump_Height = 70.0
+Jump_Distance = 196.0
 Ground_Acceleration_Time = 0.3
 Ground_Max_Speed = 250.0
 
@@ -2108,10 +2124,11 @@ animation_name = "Land"
 [node name="Timer" type="Timer" parent="ParentStateMachine/Penguin/Landing" unique_id=1918899092]
 one_shot = true
 
-[node name="DeactiveStateMachine" type="Node" parent="ParentStateMachine" unique_id=1196446141 node_paths=PackedStringArray("animation_requester", "debug_state_label", "starting_state", "falling_state", "walking_state", "dashing_state", "deactive_state", "base_state", "parent")]
+[node name="DeactiveStateMachine" type="Node" parent="ParentStateMachine" unique_id=1196446141 node_paths=PackedStringArray("animation_requester", "unlocks", "debug_state_label", "starting_state", "falling_state", "walking_state", "dashing_state", "deactive_state", "base_state", "parent")]
 script = ExtResource("12_f1ej7")
 animation_requester = NodePath("../../Animation")
 animal_resource = SubResource("Resource_elu1g")
+unlocks = NodePath("../../Unlocks")
 debug_state_label = NodePath("../../StateLabel")
 no_debug_labels = true
 starting_state = NodePath("Dead")
@@ -2139,7 +2156,6 @@ offset_right = 18.0
 offset_bottom = -26.0
 
 [node name="StateLabel" type="Label" parent="." unique_id=164288899]
-visible = false
 z_index = 999
 offset_left = -21.0
 offset_top = -95.0
@@ -2151,7 +2167,6 @@ visible = false
 texture = ExtResource("24_wqfne")
 
 [node name="VelocityLabel" type="Label" parent="." unique_id=2068718348]
-visible = false
 z_index = 999
 offset_left = 32.0
 offset_top = -13.0
@@ -2176,7 +2191,6 @@ target_position = Vector2(-40, 0)
 collision_mask = 5
 
 [node name="Director" type="Node2D" parent="." unique_id=1635443980 node_paths=PackedStringArray("parent", "camera", "camera_state_machine", "camera_man", "position_label")]
-visible = false
 script = ExtResource("26_dt7fs")
 parent = NodePath("..")
 camera = NodePath("CameraMan/Camera2D")
@@ -2206,7 +2220,7 @@ shape = SubResource("RectangleShape2D_487ah")
 debug_color = Color(0.78039217, 0.18431373, 0.95686275, 0.18431373)
 
 [node name="Camera2D" type="Camera2D" parent="Director/CameraMan" unique_id=1629864533]
-zoom = Vector2(3, 3)
+zoom = Vector2(2, 2)
 
 [node name="DebugStateLabel" type="Label" parent="Director/CameraMan" unique_id=118077162]
 visible = false
@@ -2266,6 +2280,9 @@ script = ExtResource("376_uthrd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DirtArea2D" unique_id=1914643639]
 shape = SubResource("CapsuleShape2D_qdonj")
+
+[node name="Unlocks" type="Node" parent="." unique_id=751285166]
+script = ExtResource("384_mxj7w")
 
 [connection signal="body_entered" from="Player_Hurtbox" to="Player_Hurtbox" method="_on_body_entered"]
 [connection signal="timeout" from="Player_Hurtbox/Timer" to="Player_Hurtbox" method="_on_timer_timeout"]

@@ -10,7 +10,7 @@ class_name ChildStateMachine extends State
 
 @export var animation_requester: AnimationRequester
 @export var animal_resource: Animal_Resource
-
+@export var unlocks: Unlocks
 @export 
 var debug_state_label : Label
 
@@ -84,6 +84,8 @@ func init(parent: Player) -> void:
 	#print(current_state)
 
 func change_state(new_state: State) -> void:
+	if new_state is DashingState and unlocks.dashing == false:
+		return
 	if current_state:
 		current_state.exit(new_state)
 	var old_state = current_state

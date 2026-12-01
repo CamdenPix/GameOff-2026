@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dnrkjtvepm40e"]
+
+[ext_resource type="Script" uid="uid://csvwcrxf3lmpr" path="res://Scripts/Triggers/kill zone.gd" id="1_7a7y0"]
+[ext_resource type="Texture2D" uid="uid://befu8j8kavd6w" path="res://assets/SpritesheetUpdate.png" id="1_ljd5v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qdonj"]
+size = Vector2(32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdonj"]
+atlas = ExtResource("1_ljd5v")
+region = Rect2(32, 353, 32, 31)
+
+[node name="Spike" type="Area2D" unique_id=50545267]
+script = ExtResource("1_7a7y0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1449401531]
+shape = SubResource("RectangleShape2D_qdonj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=262166498]
+texture = SubResource("AtlasTexture_qdonj")
