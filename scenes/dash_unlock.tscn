@@ -36,7 +36,7 @@
 [ext_resource type="Texture2D" uid="uid://bwsgwfhxfq853" path="res://assets/Penguin/Unlock/Penguin0032.png" id="34_utf8c"]
 [ext_resource type="FontFile" uid="uid://3tlslno4rmw5" path="res://assets/KBJellybean.ttf" id="35_wtptd"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_qdonj"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_wtptd"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -216,8 +216,7 @@ outline_color = Color(1, 1, 1, 0)
 script = ExtResource("1_u5c3j")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2105711143]
-sprite_frames = SubResource("SpriteFrames_qdonj")
-frame_progress = 0.29069182
+sprite_frames = SubResource("SpriteFrames_wtptd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=695327980]
 shape = SubResource("RectangleShape2D_qdonj")
@@ -233,3 +232,4 @@ offset_bottom = -49.0
 text = "Press shift or Right trigger 
 to dash"
 label_settings = SubResource("LabelSettings_dupg6")
+metadata/_edit_use_anchors_ = true

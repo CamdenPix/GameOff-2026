@@ -1834,7 +1834,7 @@ dashing_state = NodePath("Dashing")
 deactive_state = NodePath("Idle")
 base_state = NodePath("Jumping")
 Jump_Fall_Time = 0.25
-Jump_Height = 40.0
+Jump_Height = 70.0
 Ground_Acceleration_Time = 0.3
 Ground_Max_Speed = 150.0
 

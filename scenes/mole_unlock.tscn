@@ -1,0 +1,235 @@
+[gd_scene format=3 uid="uid://bww0bex0rdypb"]
+
+[ext_resource type="Script" uid="uid://ctqesyr2sch21" path="res://mole unlock.gd" id="1_q5ngh"]
+[ext_resource type="Texture2D" uid="uid://dc2cqf21ck23b" path="res://assets/Mole/Unlock/Mole0000.png" id="2_q5ngh"]
+[ext_resource type="Texture2D" uid="uid://iafsc6as6sg0" path="res://assets/Mole/Unlock/Mole0001.png" id="3_4l0u4"]
+[ext_resource type="Texture2D" uid="uid://ckdvev4gqa6h4" path="res://assets/Mole/Unlock/Mole0002.png" id="4_wy5qi"]
+[ext_resource type="Texture2D" uid="uid://dp6sbc6ra1tde" path="res://assets/Mole/Unlock/Mole0003.png" id="5_bvhg0"]
+[ext_resource type="Texture2D" uid="uid://dndcagl6xn6hk" path="res://assets/Mole/Unlock/Mole0004.png" id="6_2iw4n"]
+[ext_resource type="Texture2D" uid="uid://d3s4qcvnog4dc" path="res://assets/Mole/Unlock/Mole0005.png" id="7_rh6yw"]
+[ext_resource type="Texture2D" uid="uid://csfl7ryds1xxh" path="res://assets/Mole/Unlock/Mole0006.png" id="8_41n77"]
+[ext_resource type="Texture2D" uid="uid://bdw0enrwqq0lj" path="res://assets/Mole/Unlock/Mole0007.png" id="9_3k5gk"]
+[ext_resource type="Texture2D" uid="uid://dumm6ipvcxpck" path="res://assets/Mole/Unlock/Mole0008.png" id="10_231hq"]
+[ext_resource type="Texture2D" uid="uid://fp8h8n7xc1u3" path="res://assets/Mole/Unlock/Mole0009.png" id="11_emcg4"]
+[ext_resource type="Texture2D" uid="uid://b7e50um00yf36" path="res://assets/Mole/Unlock/Mole0010.png" id="12_8edyu"]
+[ext_resource type="Texture2D" uid="uid://dw4nhtabxbosc" path="res://assets/Mole/Unlock/Mole0011.png" id="13_g7muo"]
+[ext_resource type="Texture2D" uid="uid://h70o5bdeg1f0" path="res://assets/Mole/Unlock/Mole0012.png" id="14_v1q4g"]
+[ext_resource type="Texture2D" uid="uid://bksvldajklbo7" path="res://assets/Mole/Unlock/Mole0013.png" id="15_vqyw7"]
+[ext_resource type="Texture2D" uid="uid://cuo7r17qcd55w" path="res://assets/Mole/Unlock/Mole0014.png" id="16_7pxl7"]
+[ext_resource type="Texture2D" uid="uid://c28rhup72xsto" path="res://assets/Mole/Unlock/Mole0015.png" id="17_al5jt"]
+[ext_resource type="Texture2D" uid="uid://dfnn81mrd22di" path="res://assets/Mole/Unlock/Mole0016.png" id="18_ui47n"]
+[ext_resource type="Texture2D" uid="uid://b7kiyeyuuaes2" path="res://assets/Mole/Unlock/Mole0017.png" id="19_jnkw2"]
+[ext_resource type="Texture2D" uid="uid://drq3st3i8nxea" path="res://assets/Mole/Unlock/Mole0018.png" id="20_xe83y"]
+[ext_resource type="Texture2D" uid="uid://bbckl5lj803j6" path="res://assets/Mole/Unlock/Mole0019.png" id="21_82o3b"]
+[ext_resource type="Texture2D" uid="uid://b6f3eyffgxmr4" path="res://assets/Mole/Unlock/Mole0020.png" id="22_3j8oj"]
+[ext_resource type="Texture2D" uid="uid://ci2dh3lsnrobl" path="res://assets/Mole/Unlock/Mole0021.png" id="23_e78yc"]
+[ext_resource type="Texture2D" uid="uid://sp8tydo4x727" path="res://assets/Mole/Unlock/Mole0022.png" id="24_ks30q"]
+[ext_resource type="Texture2D" uid="uid://djpil55rtgqcc" path="res://assets/Mole/Unlock/Mole0023.png" id="25_qqgv5"]
+[ext_resource type="Texture2D" uid="uid://bpxvnd7jw14gp" path="res://assets/Mole/Unlock/Mole0024.png" id="26_1y34x"]
+[ext_resource type="Texture2D" uid="uid://bwftnfdpxmybl" path="res://assets/Mole/Unlock/Mole0025.png" id="27_mgsdo"]
+[ext_resource type="Texture2D" uid="uid://ev47nxomw05s" path="res://assets/Mole/Unlock/Mole0026.png" id="28_pd3dc"]
+[ext_resource type="Texture2D" uid="uid://bh1j6s6h5nihc" path="res://assets/Mole/Unlock/Mole0027.png" id="29_b57ee"]
+[ext_resource type="Texture2D" uid="uid://csvbjjj5w4ht8" path="res://assets/Mole/Unlock/Mole0028.png" id="30_cexsj"]
+[ext_resource type="Texture2D" uid="uid://don48qn2krodo" path="res://assets/Mole/Unlock/Mole0029.png" id="31_2xxm6"]
+[ext_resource type="Texture2D" uid="uid://w63ocn46n6vu" path="res://assets/Mole/Unlock/Mole0030.png" id="32_pgod2"]
+[ext_resource type="Texture2D" uid="uid://ba2d4aywdd81j" path="res://assets/Mole/Unlock/Mole0031.png" id="33_2skoa"]
+[ext_resource type="Texture2D" uid="uid://cc8cejgmpj3m4" path="res://assets/Mole/Unlock/Mole0032.png" id="34_o0m1o"]
+[ext_resource type="FontFile" uid="uid://3tlslno4rmw5" path="res://assets/KBJellybean.ttf" id="35_pjmj4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qdonj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_q5ngh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_4l0u4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_wy5qi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_bvhg0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_2iw4n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_rh6yw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_41n77")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_3k5gk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_231hq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_emcg4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_8edyu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_g7muo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_v1q4g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_vqyw7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_7pxl7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_al5jt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ui47n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_jnkw2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_xe83y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_82o3b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_3j8oj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_e78yc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_ks30q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_qqgv5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_1y34x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_mgsdo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_pd3dc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_b57ee")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_cexsj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_2xxm6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_pgod2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_2skoa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_o0m1o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 30.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qdonj"]
+size = Vector2(32, 32)
+
+[sub_resource type="Animation" id="Animation_wtptd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Death Label:label_settings:font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Death Label:label_settings:outline_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5tlr8"]
+resource_name = "new_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Death Label:label_settings:font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Death Label:label_settings:outline_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mwtrp"]
+_data = {
+&"RESET": SubResource("Animation_wtptd"),
+&"new_animation": SubResource("Animation_5tlr8")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_dupg6"]
+font = ExtResource("35_pjmj4")
+font_color = Color(0, 0, 0, 0)
+outline_size = 4
+outline_color = Color(1, 1, 1, 0)
+
+[node name="MolehUnlock" type="Area2D" unique_id=1337378846]
+script = ExtResource("1_q5ngh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2105711143]
+sprite_frames = SubResource("SpriteFrames_qdonj")
+frame_progress = 0.29069182
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=695327980]
+shape = SubResource("RectangleShape2D_qdonj")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1323424550]
+libraries/ = SubResource("AnimationLibrary_mwtrp")
+
+[node name="Death Label" type="Label" parent="." unique_id=1707218607]
+offset_left = -160.0
+offset_top = -96.0
+offset_right = 131.0
+offset_bottom = -73.0
+text = "Dashing with the mole breaks blocks"
+label_settings = SubResource("LabelSettings_dupg6")
+metadata/_edit_use_anchors_ = true
